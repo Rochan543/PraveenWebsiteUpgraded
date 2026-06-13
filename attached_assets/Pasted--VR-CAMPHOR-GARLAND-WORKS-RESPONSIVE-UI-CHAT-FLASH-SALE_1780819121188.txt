@@ -1,0 +1,410 @@
+# VR CAMPHOR GARLAND WORKS — RESPONSIVE UI + CHAT + FLASH SALE FINAL FIX
+
+Continue from the existing codebase. Do not add new optional features. Fix only the remaining UI, responsiveness, flash sale layout, splash responsiveness, and delivery chat issues.
+
+## Current issues to fix
+
+1. User panel is not responsive on all devices.
+2. Wholesale panel also needs full responsive polish.
+3. Delivery panel UI is not good and not responsive.
+4. Wishlist and Track Order should not appear as large dashboard cards.
+5. Wishlist should be only an icon/tab in header or bottom navigation.
+6. Track order already exists in orders, so remove Track Order card from dashboard.
+7. Flash sale appears too high/top and layout is not correct.
+8. Flash sale should show as banner + countdown + flash sale products section.
+9. Category icons are too big; make them compact.
+10. Product cards and flash sale selected products should show countdown/badge clearly.
+11. Delivery chat message is not reaching delivery panel.
+12. User must see the delivery person name before chatting.
+13. Delivery partner must receive and reply to delivery chat.
+14. Splash screen/video/image is not responsive.
+15. Entire website must be responsive for mobile, tablet, laptop, and desktop.
+
+---
+
+# 1. FULL RESPONSIVE WEBSITE FIX
+
+Make the complete website responsive.
+
+Breakpoints:
+
+* Mobile: 320px to 480px
+* Large mobile: 481px to 767px
+* Tablet: 768px to 1024px
+* Laptop: 1025px to 1366px
+* Desktop: 1367px+
+
+Fix responsiveness for:
+
+* Public homepage
+* User dashboard
+* User products
+* User product detail
+* User cart
+* User checkout
+* User orders
+* User tracking
+* Wholesale dashboard
+* Wholesale products
+* Wholesale checkout
+* Delivery dashboard
+* Delivery orders
+* Delivery chat
+* Admin pages
+* Splash screen
+
+No horizontal overflow.
+No clipped buttons.
+No oversized images.
+No broken grid.
+
+---
+
+# 2. USER DASHBOARD UI FIX
+
+User dashboard must become a shopping dashboard, not an account dashboard.
+
+Remove large dashboard cards:
+
+* Remove “My Wishlist” card
+* Remove “Track Order” card
+
+Wishlist should be:
+
+* Heart icon in top header
+* Heart icon on product cards
+* Wishlist tab/icon in bottom nav
+
+Track order should be:
+
+* Inside My Orders page
+* Inside Order Details page
+* Not a big dashboard card
+
+User dashboard layout order:
+
+1. Mobile-style header
+
+   * Profile/avatar
+   * Search bar
+   * Wishlist icon
+   * Cart icon with badge
+
+2. Delivery location bar
+
+3. Admin-uploaded carousel
+
+4. Flash sale banner
+
+   * Must not cover top area incorrectly
+   * Show below carousel or after category row
+
+5. Compact category carousel
+
+6. Filter row
+
+   * Sort
+   * Category
+   * Price
+   * Filters
+
+7. Flash Sale Products section
+
+   * Horizontal scroll
+   * Each product has countdown badge
+   * Sale price
+   * Original price
+   * Discount badge
+
+8. Recommended products grid
+
+9. Bottom mobile navigation
+
+---
+
+# 3. WHOLESALE DASHBOARD UI FIX
+
+Wholesale dashboard must also be shopping-style.
+
+Remove plain dashboard feeling.
+
+Wholesale dashboard layout:
+
+1. Header
+
+   * Business/person name
+   * Search bar
+   * Wishlist icon
+   * Cart icon
+
+2. Admin-uploaded wholesale carousel
+
+3. Wholesale flash sale banner + countdown
+
+4. Compact category carousel
+
+5. Product filters
+
+6. Flash sale wholesale products
+
+7. Wholesale product grid
+
+   * Wholesale price
+   * MOQ
+   * Bulk price label
+   * Wishlist icon
+   * Share icon
+   * Add to cart
+
+8. Bottom mobile navigation
+
+---
+
+# 4. CATEGORY SIZE FIX
+
+Categories are too large.
+
+Make categories like Meesho:
+
+* 64px image circle on mobile
+* 80px image circle on desktop
+* Small label below
+* Horizontal scroll on mobile
+* Compact grid on desktop
+* No huge spacing
+
+---
+
+# 5. FLASH SALE UI FIX
+
+Flash sale should look like a proper sale banner.
+
+Required:
+
+* Admin-uploaded banner image
+* Sale title
+* Discount text
+* Countdown timer
+* Sale Starts In before start
+* Sale Live when active
+* Ends In countdown when active
+* Auto hide expired sale
+
+Flash sale placement:
+
+* Public homepage: after hero/category section
+* User dashboard: after carousel/category row
+* Wholesale dashboard: after carousel/category row
+
+Do not show flash sale randomly at very top covering layout.
+
+---
+
+# 6. FLASH SALE PRODUCT COUNTDOWN
+
+Every selected flash sale product should show:
+
+* FLASH badge
+* Sale price
+* Original price
+* Discount %
+* Small countdown chip
+* Ends in HH:MM:SS
+
+Must work in:
+
+* Public home
+* User dashboard
+* User products
+* Wholesale dashboard
+* Wholesale products
+
+---
+
+# 7. DELIVERY CHAT FIX
+
+Current problem:
+User clicks delivery chat but message is not appearing in delivery panel.
+
+Fix complete flow:
+
+When user/wholesale opens chat:
+Show modal:
+“Who do you want to contact?”
+
+Buttons:
+
+* Talk to Admin Support
+* Talk to Delivery Partner
+
+If delivery partner assigned:
+
+* Show delivery partner name, phone, and status
+* Button text: “Talk to [Delivery Partner Name]”
+
+If no delivery partner assigned:
+
+* Hide delivery partner button
+* Show: “Delivery partner not assigned yet”
+
+When user sends message to delivery partner:
+
+* Save message with chat_type = delivery
+* Save order_id
+* Save delivery_partner_id
+* Save sender role
+* Message must appear in delivery panel chat
+
+Delivery panel:
+
+* Add chat page
+* Show all delivery chats
+* Group by order/customer
+* Show customer name
+* Show order ID
+* Show latest message
+* Delivery partner can reply
+* Reply appears in user/wholesale chat
+* Store full history
+
+---
+
+# 8. DELIVERY PANEL UI FIX
+
+Delivery panel must be responsive and useful.
+
+Delivery bottom nav:
+
+* Dashboard
+* Orders
+* History
+* Chat
+
+Delivery dashboard:
+
+* Assigned orders
+* Today deliveries
+* Delivered total
+* COD collection
+* Chat requests
+* Active deliveries
+
+Each order card:
+
+* Order ID
+* Product image
+* Customer name
+* Phone clickable
+* Address
+* COD amount
+* Current status
+* Buttons:
+
+  * Packed
+  * Out for Delivery
+  * Delivered
+  * Failed Delivery
+  * Return Picked
+* Print invoice
+* Open chat
+
+Responsive:
+
+* Mobile cards
+* Tablet 2-column
+* Desktop 3-column
+
+---
+
+# 9. SPLASH SCREEN RESPONSIVE FIX
+
+Splash image/video must be responsive.
+
+Requirements:
+
+* Cover full screen
+* Keep aspect ratio
+* object-fit: cover
+* Center content
+* Skip button visible on all devices
+* Auto close after 2–4 seconds
+* No image stretching
+* No cropping important text badly
+* Works on mobile, tablet, desktop
+
+If video used:
+
+* Muted autoplay
+* Plays inline on mobile
+* Fallback image if video fails
+
+---
+
+# 10. IMAGE CAROUSEL RESPONSIVE FIX
+
+Carousel images must:
+
+* Render correctly
+* Use uploaded image path
+* Use object-fit: cover
+* Have proper height:
+
+  * Mobile: 180–240px
+  * Tablet: 280–360px
+  * Desktop: 420–520px
+* Have arrows on desktop
+* Have dots on mobile
+* Auto slide
+* Touch swipe on mobile
+
+---
+
+# 11. PRODUCT GRID RESPONSIVE FIX
+
+Product cards:
+
+* Mobile: 2 columns
+* Tablet: 3 columns
+* Laptop: 4 columns
+* Desktop: 5 columns if space allows
+
+Each card:
+
+* Image
+* Wishlist icon
+* Share icon
+* Product name
+* Rating
+* Original price
+* Discount price
+* Discount %
+* Add to cart
+* Flash sale badge if active
+
+---
+
+# 12. VERIFY BEFORE COMPLETE
+
+Do not mark complete until screenshots prove:
+
+1. User dashboard mobile view
+2. User dashboard desktop view
+3. User carousel visible
+4. User flash sale banner visible
+5. User compact category carousel visible
+6. User flash sale products visible with countdown
+7. Wholesale dashboard mobile view
+8. Wholesale carousel visible
+9. Wholesale flash sale visible
+10. Delivery dashboard responsive
+11. Delivery order card with status buttons
+12. Delivery chat receives user message
+13. User sees delivery partner name in chat
+14. Splash screen mobile view
+15. Splash screen desktop view
+16. No horizontal overflow
+
+Do not add push notifications.
+Do not add recently viewed.
+Do not suggest new features.
+Fix these remaining issues only.

@@ -1,0 +1,499 @@
+# VR CAMPHOR GARLAND WORKS — FINAL BUG FIX + CLOUD IMAGE STORAGE + VARIANT PRICING PROMPT
+
+Continue from the existing project. Do not rebuild from scratch.
+
+The project is almost complete, but these issues must be fixed without disturbing existing working functionality.
+
+DO NOT remove existing features.
+
+DO NOT break:
+
+* Login
+* User panel
+* Wholesale panel
+* Admin panel
+* Delivery panel
+* Cart
+* Checkout
+* Invoice
+* Tracking
+* Chat
+* Flash sale
+* Wishlist
+* Product share
+* Product reviews
+
+Only fix and enhance the issues listed below.
+
+---
+
+## 1. LOGIN REDIRECT BUG
+
+Current issue:
+When user enters correct credentials, it shows “Welcome back” toast, but stays on login page. Only after clicking login again, it enters the panel.
+
+Required:
+Login must redirect in one click.
+
+Fix all roles:
+
+* User login → `/user/dashboard`
+* Wholesale login → `/wholesale/dashboard`
+* Admin login → `/admin/dashboard`
+* Delivery login → `/delivery/dashboard`
+
+Implementation:
+
+* Store auth token before navigation
+* Store user data and role before navigation
+* After login mutation success, redirect immediately
+* Prevent stale auth state
+* If user is already logged in, redirect automatically
+* Do not require second click
+
+Test:
+
+* Logout
+* Login once
+* Dashboard opens immediately
+* Refresh keeps login session
+
+---
+
+## 2. CHAT ROUTING PRIVACY BUG
+
+Current issue:
+When user contacts delivery agent, the message appears in delivery panel correctly, but it is also appearing in admin panel.
+
+Required:
+Messages should appear only in the selected target panel.
+
+Chat types:
+
+1. Admin Support Chat
+2. Delivery Partner Chat
+
+Rules:
+
+Admin Support Chat:
+
+* User/wholesale messages go only to admin panel
+* Delivery partner must not see admin support messages
+
+Delivery Partner Chat:
+
+* User/wholesale messages go only to assigned delivery partner
+* Admin must not see delivery partner chat messages
+* Delivery partner replies only to that user/wholesale customer
+
+Database fields required:
+
+* chat_id
+* order_id nullable
+* sender_id
+* sender_role
+* recipient_id
+* recipient_role
+* chat_type: admin_support / delivery_support
+* message
+* created_at
+* read_at
+
+API filtering:
+
+* Admin chat endpoint returns only `chat_type = admin_support`
+* Delivery chat endpoint returns only `chat_type = delivery_support` and `recipient_id = logged-in delivery partner id`
+* User/wholesale endpoint returns only their own messages
+
+UI:
+When user opens chat, show:
+“Who do you want to contact?”
+
+Buttons:
+
+* Talk to Admin Support
+* Talk to Delivery Partner: [Delivery Partner Name]
+
+If no delivery partner assigned:
+
+* Hide delivery partner option
+* Show only Admin Support
+
+Test:
+
+* Admin support message appears only in admin panel
+* Delivery message appears only in delivery panel
+* Admin panel must not show delivery messages
+* Delivery panel must not show admin support messages
+
+---
+
+## 3. CHECKOUT PROMO CODE VALIDATION + DISCOUNT FIX
+
+Current issue:
+Discount is not correctly mapping in checkout. Promo code exists but checkout has no proper validate option.
+
+Required checkout UI:
+
+* Promo code input
+* Validate button
+* Success message if valid
+* Error message if invalid
+* Discount breakdown
+
+Checkout summary must show:
+
+* Original subtotal
+* Product discount
+* Flash sale discount
+* Promo code discount
+* Delivery charge if any
+* Final COD amount
+
+Discount priority:
+
+1. Flash sale discount if product is in active flash sale
+2. Valid promo code discount
+3. Normal product discount
+4. Regular price
+
+Important:
+
+* Do not double apply discounts
+* Promo code applies only after validation
+* Invalid promo code should not block checkout
+* Invalid promo code should show error and continue normal discount
+* Expired promo rejected
+* Usage limit checked
+* Minimum order value checked
+* Applicable panel checked: user / wholesale / both
+
+Create/fix API:
+POST `/api/promo-codes/validate`
+
+Payload:
+
+* code
+* cartItems
+* panelType: user / wholesale
+* subtotal
+
+Response:
+
+* valid
+* message
+* discountAmount
+* finalTotal
+* appliedCode
+
+Must work in:
+
+* `/user/checkout`
+* `/wholesale/checkout`
+
+---
+
+## 4. PRODUCT VARIANT PRICING BY COLOR
+
+Add product variant pricing.
+
+Requirement:
+Same product can have multiple color variants, and each color variant can have different images, price, discount price, wholesale price, and stock.
+
+Example:
+Product: Bridal Garland
+
+Variant 1:
+
+* Color: Red
+* Images: 4
+* Price: ₹699
+* Discount price: ₹599
+* Wholesale price: ₹520
+* Stock: 10
+
+Variant 2:
+
+* Color: Gold
+* Images: 3
+* Price: ₹799
+* Discount price: ₹699
+* Wholesale price: ₹620
+* Stock: 5
+
+Admin product form must support variant rows:
+
+For each variant:
+
+* Color name
+* Color code optional
+* Multiple image uploads
+* Original price
+* Discount price
+* Wholesale price
+* Stock
+* SKU
+* Active/inactive
+
+Product detail page:
+When user selects a color:
+
+* Change displayed images
+* Change price
+* Change discount
+* Change wholesale price
+* Change stock
+* Change selected SKU
+
+Cart:
+Store:
+
+* product_id
+* variant_id
+* color
+* selected image
+* selected price
+* quantity
+
+Checkout:
+
+* Use selected variant price
+* Use selected variant image
+* Show selected color/variant
+
+Orders:
+
+* Store variant details in order_items
+* Invoice shows selected variant/color
+
+Fallback:
+If product has no variants, use base product price.
+
+Must work in:
+
+* Public products
+* User products
+* Wholesale products
+* User cart
+* Wholesale cart
+* User checkout
+* Wholesale checkout
+* Invoice
+
+---
+
+## 5. EXPECTED DELIVERY DATE AND TIME
+
+Add real expected delivery date/time for orders.
+
+During checkout:
+Calculate expected delivery date/time based on address/pincode.
+
+Basic ETA logic:
+
+* Local/same city: 1–2 days
+* Nearby area: 2–4 days
+* Other locations: 4–7 days
+
+Database order fields:
+
+* expected_delivery_date
+* expected_delivery_time_slot
+* delivery_eta_source: auto / admin_override
+
+Checkout page:
+Show:
+“Expected Delivery: [date] between [time slot]”
+
+Order success page:
+Show ETA.
+
+User orders:
+Show expected delivery date/time.
+
+Wholesale orders:
+Show expected delivery date/time.
+
+Tracking page:
+Show:
+
+* Expected delivery date/time
+* Current delivery status
+
+Admin order page:
+Admin can override:
+
+* Expected delivery date
+* Expected delivery time slot
+
+Delivery panel:
+Delivery partner can see:
+
+* Expected delivery date/time
+* Highlight due today orders
+
+---
+
+## 6. WHOLESALE PANEL UI REDESIGN
+
+Current issue:
+Wholesale panel is not good. It should look like user panel but with wholesale-specific features.
+
+Redesign wholesale panel like shopping app UI.
+
+Wholesale dashboard must include:
+
+* Business/person name
+* Search bar
+* Wishlist icon
+* Cart icon with badge
+* Admin-uploaded wholesale carousel
+* Flash sale banner with countdown
+* Compact category carousel
+* Product filters
+* Flash sale wholesale products
+* Wholesale product grid
+
+Wholesale product cards:
+
+* Product image
+* Product name
+* Rating
+* Original price
+* Wholesale price
+* Discount %
+* MOQ
+* Bulk price label
+* Wishlist icon
+* Share icon
+* Add to cart
+
+Bottom mobile navigation:
+
+* Home
+* Shop
+* Wishlist
+* Cart
+* Orders
+* Profile
+
+Must be responsive:
+
+* Mobile: 2 columns
+* Tablet: 3 columns
+* Desktop: 4–5 columns
+* No horizontal overflow
+
+---
+
+## 7. REMOVE LOCAL UPLOADS STORAGE
+
+Current issue:
+Images are being stored in `/uploads` folder. Do not store images locally.
+
+Required:
+Use Cloudinary OR database storage.
+
+Preferred:
+Cloudinary.
+
+Implement:
+
+* Configure Cloudinary using environment variables:
+
+  * CLOUDINARY_CLOUD_NAME
+  * CLOUDINARY_API_KEY
+  * CLOUDINARY_API_SECRET
+* Upload images directly to Cloudinary from backend
+* Store only Cloudinary secure_url and public_id in database
+* Delete local `/uploads` usage
+* Remove static serving dependency on local uploads
+* Delete old uploaded local file references or migrate them
+
+Must support:
+
+* Product images
+* Product variant images
+* Carousel images
+* Flash sale banners
+* Festival banners
+* Splash screen
+
+If Cloudinary env variables are missing:
+
+* Show clear setup error in admin upload UI
+* Do not silently store to local uploads
+
+Database should store:
+
+* image_url
+* public_id
+* image_type
+* placement/reference id
+
+Do not save images as base64 in database unless Cloudinary is not possible and user explicitly chooses DB storage.
+
+---
+
+## 8. FINAL REGRESSION TESTING
+
+After all fixes, test:
+
+Login:
+
+* User login redirects in one click
+* Wholesale login redirects in one click
+* Admin login redirects in one click
+* Delivery login redirects in one click
+
+Chat:
+
+* Delivery chat visible only in delivery panel
+* Admin chat visible only in admin panel
+* User sees delivery partner name
+* Wholesale sees delivery partner name
+
+Checkout:
+
+* Promo validate button works
+* Correct discount breakdown
+* COD total correct
+
+Variants:
+
+* Admin creates product with different color prices
+* User selects color and price changes
+* Cart stores selected variant
+* Invoice shows selected variant
+
+ETA:
+
+* Checkout shows expected delivery date/time
+* Order stores ETA
+* Tracking shows ETA
+* Delivery panel shows ETA
+
+Wholesale:
+
+* Wholesale dashboard looks like user panel
+* Wholesale products work
+* Wholesale checkout works
+* Wholesale invoice works
+
+Cloudinary:
+
+* Product image uploads to Cloudinary
+* Carousel image uploads to Cloudinary
+* Splash image uploads to Cloudinary
+* No new image stored in `/uploads`
+
+Do not mark complete until screenshots prove:
+
+1. One-click login redirect
+2. Promo validation in checkout
+3. Variant color price switching
+4. Delivery chat hidden from admin
+5. Admin support chat hidden from delivery
+6. Expected delivery date/time visible
+7. Wholesale redesigned dashboard
+8. Cloudinary image upload working

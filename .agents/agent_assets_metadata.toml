@@ -1,0 +1,20 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "s--GWxO2ro1hqTjhgPNoy"
+uri = "file://artifacts/vr-camphor/public/images/hero-banner.png"
+type = "image"
+title = "Hero banner wedding garland"
+
+[[generated]]
+id = "5Jtsv2Z9NzXa7gWBKb6qc"
+uri = "file://artifacts/vr-camphor/public/images/product-camphor.png"
+type = "image"
+title = "Camphor garland product"
+
+[[generated]]
+id = "Sd7LEcY3T6VyEziG9WaXg"
+uri = "file://artifacts/vr-camphor/public/images/product-pooja.png"
+type = "image"
+title = "Pooja thali set"

@@ -1,0 +1,360 @@
+Build the complete VR Camphor Garland Works website from scratch.
+
+Website Name:
+VR Camphor Garland Works
+
+Business:
+Marriage ornaments, camphor garlands, wedding garlands, pooja ornaments, traditional marriage accessories, decoration items.
+
+UI Reference:
+Use the uploaded Meesho screenshots only for UI inspiration:
+- Desktop Meesho homepage layout
+- Mobile app-style bottom navigation
+- Category grid
+- Product cards
+- Flash sale banner
+- Sale popup
+- Order details page
+- Cart badge
+- Category sidebar
+- Smooth white + purple/pink theme
+
+Do not copy Meesho name, Meesho logo, QR, product names, personal address, or any copyrighted data.
+
+MOST IMPORTANT:
+Do not build only basic pages.
+Do not create placeholder pages.
+Do not leave empty buttons.
+Do not say complete until every module below is working with database.
+
+Payment:
+No payment gateway.
+Only Cash on Delivery / COD.
+
+Panels Required:
+1. Public normal showcase panel
+2. User panel
+3. Wholesale panel
+4. Admin panel
+5. Delivery partner panel
+
+PUBLIC WEBSITE PAGES:
+- Splash screen with animated logo
+- Home page like Meesho
+- Category page
+- Product listing page
+- Product details page
+- Cart page
+- Login page
+- Register page
+- Wholesale membership application page
+- About Us
+- Contact Us
+- Terms and Conditions
+- Privacy Policy
+- Return Policy
+- Shipping Policy
+- FAQ page
+
+HOME PAGE MUST INCLUDE:
+- Top navbar
+- Search bar
+- Profile icon
+- Cart icon with badge
+- Location delivery bar
+- Carousel hero banner
+- Category horizontal list
+- Category grid
+- Flash sale banner
+- Festival sale banner
+- Sale popup
+- Countdown timer
+- Product sections
+- Wholesale membership CTA
+- Footer with policy links
+
+USER PANEL:
+After user login, user should directly see products, not only a dashboard button.
+User panel must include:
+- Product browsing
+- Category browsing
+- Product details
+- Add to cart
+- Wishlist
+- COD checkout
+- Shipping address
+- Profile image
+- Edit profile
+- Booking/order history
+- Recent purchases
+- 1-month-old purchases
+- Order tracking page with timeline
+- Invoice download page
+- Return/exchange request page
+- Chat with admin
+- Terms/privacy links
+
+WHOLESALE FLOW:
+- Public user applies for wholesale membership
+- Auto token generated
+- Show token to applicant with message: “Please store this token”
+- Application appears in admin panel
+- Admin approves/rejects application
+- Admin generates wholesale login credentials
+- Wholesale user logs in
+- Wholesale products and prices must be separate from user products
+
+WHOLESALE PANEL:
+- Wholesale dashboard
+- Business profile
+- Profile image
+- About business
+- Change password
+- Product browsing
+- Add to cart
+- COD checkout
+- Shipping address
+- Purchase history
+- Recent purchases
+- Invoice download
+- Order tracking timeline
+- Chat with admin
+
+ADMIN PANEL:
+Admin must control the entire website.
+
+Admin pages required:
+- Admin dashboard
+- Product management
+- Category management
+- User management
+- Wholesale application management
+- Wholesale account management
+- Delivery partner management
+- Order management
+- Return management
+- Flash sale management
+- Festival banner management
+- Discount management
+- Revenue dashboard
+- Invoice generator
+- Package invoice print page
+- Chat dashboard
+- Password reset manager
+- Terms/privacy/policy content manager
+
+Admin must be able to:
+- Add/edit/delete categories
+- Add/edit/delete products
+- Add multiple images for one product
+- Add multiple colors for one product
+- Add product variants
+- Add stock
+- Add normal price
+- Add wholesale price
+- Choose product visibility:
+  - Public showcase
+  - User panel
+  - Wholesale panel
+- Add discounts
+- Create flash sale with start/end time
+- Create festival sale banner
+- Show countdown timer automatically
+- View all users
+- View all wholesale users
+- Reset user password
+- Reset wholesale password
+- Approve wholesale applications
+- Generate wholesale credentials
+- View all COD orders
+- Assign delivery partner
+- Generate invoice
+- Print package invoice
+- View live revenue
+- View today/month revenue
+- View product-wise sales
+- Approve/reject returns
+- Reply to chats
+
+DELIVERY PARTNER PANEL:
+- Separate delivery partner login
+- Assigned orders page
+- Order details page
+- Customer name
+- Customer phone
+- Shipping address
+- COD amount
+- Product list
+- Package invoice print view
+- Update order status:
+  - Order Confirmed
+  - Packed
+  - Out for Delivery
+  - Delivered
+  - Return Picked
+  - Failed Delivery
+- Delivery history
+- Live location update support
+
+ORDER FLOW:
+1. User/wholesale adds product to cart
+2. User enters shipping address
+3. User places COD order
+4. Unique order ID generated
+5. Order appears in admin panel
+6. Admin assigns delivery partner
+7. Delivery partner updates tracking
+8. User sees tracking timeline
+9. Invoice generated
+10. User can download invoice
+11. Admin can print package invoice
+
+TRACKING PAGE:
+Create a real tracking page for user and wholesale:
+- Order ID
+- Order status
+- Timeline UI
+- Confirmed time
+- Packed time
+- Out for delivery time
+- Delivered time
+- Delivery partner name
+- Delivery partner phone
+- Shipping address
+
+INVOICE DOWNLOAD:
+Create invoice download page:
+- User invoice download
+- Wholesale invoice download
+- Admin invoice generation
+- Admin package invoice print
+Invoice must include:
+- Business name
+- Order ID
+- Date
+- Customer details
+- Shipping address
+- Products
+- Quantity
+- Price
+- Discount
+- COD amount
+- Total
+- Status
+
+REAL-TIME CHAT:
+- Bottom-right chat widget
+- User to admin chat
+- Wholesale to admin chat
+- Admin chat dashboard
+- Admin online/offline status
+- Show “Admin connected” when admin online
+- Store chat history
+- Real-time messages
+
+RETURN SYSTEM:
+- User can request return/exchange
+- User selects order/product
+- User enters reason
+- Admin approves/rejects
+- Delivery partner can mark return picked
+- User sees return status
+
+LIVE LOCATION:
+- Ask location permission
+- Store user delivery coordinates if allowed
+- Delivery partner can update live location/status
+- Tracking page should show latest delivery update
+
+DATABASE TABLES:
+- users
+- admins
+- wholesale_applications
+- wholesale_users
+- delivery_partners
+- categories
+- products
+- product_images
+- product_variants
+- carts
+- cart_items
+- orders
+- order_items
+- addresses
+- invoices
+- returns
+- flash_sales
+- festival_banners
+- discounts
+- chats
+- chat_messages
+- tracking_updates
+- revenue_logs
+- policies
+
+SECURITY:
+- Role-based authentication
+- Protected routes
+- Password hashing
+- JWT/session auth
+- Input validation
+- File validation
+- No hardcoded secrets
+- Environment variables
+- Secure APIs
+- Error handling
+- Loading states
+- Empty states
+
+PRODUCTION QUALITY:
+- Every button must work
+- Every form must save to database
+- Every dashboard must show real database data
+- No dummy-only data
+- No broken route
+- No missing page
+- Fully responsive
+- Mobile-first
+- Smooth animations
+- Meesho-like clean UI
+- Desktop and mobile support
+
+FINAL DELIVERABLES:
+Provide:
+- Complete frontend code
+- Complete backend code
+- Complete database schema
+- API routes
+- Admin panel
+- User panel
+- Wholesale panel
+- Delivery partner panel
+- COD checkout
+- Tracking system
+- Invoice download
+- Package invoice print
+- Return system
+- Real-time chat
+- Flash sale system
+- Policy pages
+- Seed/test credentials
+- Setup instructions
+
+Before final response, test:
+- User login
+- Product browsing after login
+- Add to cart
+- COD order
+- Invoice download
+- Tracking page
+- Admin order view
+- Admin assign delivery
+- Delivery status update
+- Wholesale application approval
+- Wholesale login
+- Chat
+- Return request
+- Flash sale countdown
+- Policy pages
+
+Do not mark project complete until all tests pass.

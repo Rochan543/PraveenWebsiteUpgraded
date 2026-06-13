@@ -1,0 +1,462 @@
+# VR CAMPHOR GARLAND WORKS — FINAL COMPLETION + ENTERPRISE SECURITY + RESPONSIVENESS PROMPT
+
+Continue from the existing project.
+
+DO NOT add any new optional features until every pending requirement is fully completed, tested, and verified.
+
+The project must now move into:
+
+1. Final Functional Completion
+2. Enterprise-Level Security Hardening
+3. Full Responsiveness Verification
+4. Production Readiness Audit
+
+---
+
+# PHASE 1 — FINAL FUNCTIONAL COMPLETION
+
+Before doing anything else, verify every previously requested feature is fully working.
+
+Do NOT assume a feature is complete because code exists.
+
+Actually test the flow end-to-end.
+
+Verify and fix if necessary:
+
+## Authentication
+
+* User login redirects in one click
+* Wholesale login redirects in one click
+* Admin login redirects in one click
+* Delivery login redirects in one click
+* Refresh preserves session
+* Logout works correctly
+* Protected routes work correctly
+* Wrong role cannot access another panel
+
+---
+
+## Chat System
+
+Verify:
+
+### Admin Support Chat
+
+* User → Admin works
+* Wholesale → Admin works
+* Delivery partner cannot see admin-only chats
+
+### Delivery Support Chat
+
+* User → Assigned Delivery Partner works
+* Wholesale → Assigned Delivery Partner works
+* Admin cannot see delivery-only chats
+* Delivery partner replies correctly
+* User sees delivery partner name
+* Wholesale sees delivery partner name
+
+No message leakage between chat types.
+
+---
+
+## Checkout
+
+Verify:
+
+* Cart works
+* Quantity updates
+* Remove item works
+* Address selection works
+* Promo code validation works
+* Discount breakdown works
+* COD works
+* Order created successfully
+* Order visible in admin panel
+
+---
+
+## Product Variants
+
+Verify full flow:
+
+* Admin creates product
+* Admin creates multiple color variants
+* Each color has different:
+
+  * images
+  * retail price
+  * wholesale price
+  * stock
+  * SKU
+
+User flow:
+
+* Select color
+* Images change
+* Price changes
+* Stock changes
+* SKU changes
+
+Cart stores selected variant.
+
+Checkout stores selected variant.
+
+Invoice shows selected variant.
+
+Order stores selected variant.
+
+---
+
+## ETA / Expected Delivery
+
+Do NOT use fixed +4 or +5 days.
+
+Implement actual ETA logic:
+
+Based on:
+
+* Pincode
+* City
+* Region
+* Shipping zone
+
+Logic:
+
+* Local city: 1–2 days
+* Nearby region: 2–4 days
+* Different state: 4–7 days
+
+Store:
+
+* expected_delivery_date
+* expected_delivery_time_slot
+* delivery_eta_source
+
+Show ETA in:
+
+* Checkout
+* Order Success
+* Orders
+* Tracking
+* Delivery Panel
+
+Admin override must work.
+
+---
+
+## Wholesale Panel
+
+Verify complete redesign.
+
+Wholesale UI must match user shopping experience.
+
+Must include:
+
+* Carousel
+* Flash Sale
+* Search
+* Categories
+* Filters
+* Wishlist
+* Cart
+* Orders
+* Profile
+
+Product cards must show:
+
+* Wholesale Price
+* MOQ
+* Bulk Label
+* Discount
+
+Responsive across all devices.
+
+---
+
+## Cloudinary Migration
+
+Verify:
+
+* Product images upload to Cloudinary
+* Carousel uploads go to Cloudinary
+* Flash sale banners go to Cloudinary
+* Splash screens go to Cloudinary
+
+No new files stored in:
+
+/uploads
+
+No fallback to local storage.
+
+Database stores only:
+
+* secure_url
+* public_id
+
+If Cloudinary configuration missing:
+
+* Show admin setup warning
+* Do not silently store locally
+
+---
+
+# PHASE 2 — ENTERPRISE SECURITY HARDENING
+
+I want enterprise-level security.
+
+Treat this as a production ecommerce platform.
+
+Implement security best practices.
+
+---
+
+## Authentication Security
+
+* bcrypt/argon2 password hashing
+* JWT validation
+* Session expiration
+* Refresh token strategy if applicable
+* Secure logout
+
+---
+
+## Authorization Security
+
+Role enforcement on every route:
+
+* Admin
+* User
+* Wholesale
+* Delivery
+
+Prevent:
+
+* URL manipulation
+* Unauthorized API access
+* Cross-role access
+
+---
+
+## Input Security
+
+Protect against:
+
+* XSS
+* SQL Injection
+* NoSQL Injection
+* Command Injection
+* Path Traversal
+
+Validate and sanitize:
+
+* Forms
+* Search
+* Chat
+* Product data
+* Uploads
+
+---
+
+## File Upload Security
+
+Accept only:
+
+* jpg
+* jpeg
+* png
+* webp
+
+Validate:
+
+* MIME type
+* Extension
+* Size
+
+Reject:
+
+* exe
+* js
+* php
+* bat
+* svg (unless sanitized)
+
+No executable uploads.
+
+No malware uploads.
+
+No script uploads.
+
+---
+
+## API Security
+
+Add:
+
+* Rate limiting
+* Login throttling
+* Brute-force protection
+* Request validation
+* Proper error handling
+
+---
+
+## Headers Security
+
+Implement:
+
+* Helmet
+* CSP
+* HSTS
+* X-Frame-Options
+* X-Content-Type-Options
+* Referrer Policy
+
+---
+
+## Data Protection
+
+Never expose:
+
+* Passwords
+* Tokens
+* Secrets
+* Environment variables
+
+Hide stack traces from users.
+
+Log server-side only.
+
+---
+
+## Audit Logs
+
+Track:
+
+* Admin login
+* Product changes
+* Order status changes
+* Delivery assignments
+* Promo code changes
+* Flash sale changes
+
+---
+
+## Ownership Validation
+
+Verify:
+
+User:
+
+* Can only see own orders
+* Own invoices
+* Own cart
+
+Wholesale:
+
+* Own orders
+* Own invoices
+* Own cart
+
+Delivery:
+
+* Assigned orders only
+
+Admin:
+
+* All data
+
+---
+
+# PHASE 3 — FULL RESPONSIVENESS AUDIT
+
+Verify entire website:
+
+320px
+375px
+414px
+768px
+1024px
+1366px
+1920px
+
+Fix:
+
+* Horizontal overflow
+* Broken grids
+* Broken banners
+* Cropped images
+* Oversized cards
+* Hidden buttons
+
+Must verify:
+
+* Public
+* User
+* Wholesale
+* Admin
+* Delivery
+
+---
+
+## Responsive Components
+
+Verify:
+
+* Carousel
+* Product Cards
+* Product Gallery
+* Checkout
+* Cart
+* Orders
+* Tracking
+* Chat
+* Flash Sale
+* Splash Screen
+
+---
+
+# PHASE 4 — FINAL PRODUCTION AUDIT
+
+Run complete verification.
+
+Do not mark complete until:
+
+✓ Login works
+
+✓ Chat works
+
+✓ Variants work
+
+✓ ETA works
+
+✓ Checkout works
+
+✓ Promo validation works
+
+✓ Invoice works
+
+✓ Tracking works
+
+✓ Delivery assignment works
+
+✓ Delivery panel works
+
+✓ Wholesale redesign complete
+
+✓ Cloudinary uploads work
+
+✓ No local uploads
+
+✓ Security hardening complete
+
+✓ Responsive audit complete
+
+Provide:
+
+1. Feature verification
+2. Security verification
+3. Cloudinary verification
+4. Responsiveness verification
+5. Screenshot proof
+
+Only after all tests pass should the project be considered fully complete and production-ready.

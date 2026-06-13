@@ -1,0 +1,5 @@
+- [VR Camphor env quirks](vr-camphor-env.md) — bcryptjs only (no bcrypt), JWT uses SESSION_SECRET, Express 5 async patterns; trust proxy must be set (app.set("trust proxy",1)) for express-rate-limit behind Replit proxy
+- [Orval hook naming](orval-hook-naming.md) — query key getters are get*QueryKey, not use*QueryKey; useGetCart options need queryKey included
+- [DB price type](db-price-type.md) — price columns are numeric (returns strings from PG), always parseFloat() before arithmetic
+- [Cloudinary upload pattern](cloudinary-upload.md) — uses dynamic import + memory storage; static UPLOAD_DIR must be removed from app.ts; env vars required: CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET
+- [Chat privacy pattern](chat-privacy.md) — chatType column on messages: "admin_support" filtered for admin, "delivery_support" scoped to delivery partner ID; ChatWidget passes chatType on send

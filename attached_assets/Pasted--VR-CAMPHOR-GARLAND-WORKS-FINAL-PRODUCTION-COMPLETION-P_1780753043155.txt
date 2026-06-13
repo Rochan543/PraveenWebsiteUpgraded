@@ -1,0 +1,1644 @@
+# VR CAMPHOR GARLAND WORKS - FINAL PRODUCTION COMPLETION PROMPT
+
+
+
+## CRITICAL INSTRUCTION
+
+
+
+STOP adding new optional features.
+
+
+
+DO NOT build:
+
+
+
+* Recently Viewed
+
+* Recommendations
+
+* AI Suggestions
+
+* Extra dashboards
+
+* Any new features not listed below
+
+
+
+The project is NOT complete.
+
+
+
+Do NOT mark any task as complete until every item in this document is fully implemented, tested, connected to the database, visible in the UI, and verified with screenshots.
+
+
+
+Continue from the existing codebase.
+
+
+
+DO NOT rebuild.
+
+
+
+DO NOT remove existing functionality.
+
+
+
+ONLY COMPLETE THE REMAINING MISSING FEATURES.
+
+
+
+---
+
+
+
+# PROJECT GOAL
+
+
+
+Build a fully production-ready ecommerce platform for:
+
+
+
+VR Camphor Garland Works
+
+
+
+Panels:
+
+
+
+1. Public Website
+
+2. Customer/User Panel
+
+3. Wholesale Panel
+
+4. Admin Panel
+
+5. Delivery Partner Panel
+
+
+
+All panels must share the same product database while maintaining role-specific experiences.
+
+
+
+---
+
+
+
+# UI REQUIREMENT
+
+
+
+The User Panel and Wholesale Panel currently look incomplete.
+
+
+
+Redesign them to be:
+
+
+
+* Meesho inspired
+
+* Amazon inspired
+
+* Mobile-first
+
+* Responsive
+
+* Production ready
+
+
+
+Use:
+
+
+
+* Carousel banners
+
+* Category circles (small) 
+
+* Flash sale strips
+
+* Countdown timers
+
+* Product cards
+
+* Ratings
+
+* Wishlist
+
+* Share
+
+* Order tracking
+
+
+
+The UI must feel like a real shopping application.
+
+
+
+NOT like an admin dashboard.
+
+
+
+---
+
+
+
+# ADMIN UPLOADED CAROUSELS
+
+
+
+Admin must control all banners.
+
+
+
+Create:
+
+
+
+/admin/carousels
+
+
+
+Admin can upload:
+
+
+
+* Public homepage carousel
+
+* User dashboard carousel
+
+* Wholesale dashboard carousel
+
+* Flash sale banner
+
+* Festival banner
+
+* Splash screen banner
+
+
+
+Fields:
+
+
+
+* image upload
+
+* title
+
+* subtitle
+
+* button text
+
+* redirect url
+
+* start date
+
+* end date
+
+* active toggle
+
+* sort order
+
+
+
+Database driven.
+
+
+
+No hardcoded banners.
+
+
+
+---
+
+
+
+# SPLASH SCREEN SYSTEM
+
+
+
+Admin uploads splash screens.
+
+
+
+On app open:
+
+
+
+Show splash screen exactly like Meesho/Amazon.
+
+
+
+Requirements:
+
+
+
+* Full screen image
+
+* Skip button
+
+* Auto redirect after configured seconds
+
+* Start/end scheduling
+
+* Active toggle
+
+
+
+Admin controls everything.
+
+
+
+---
+
+
+
+# PRODUCT IMAGE SYSTEM
+
+
+
+Current implementation is incomplete.
+
+
+
+Products must support:
+
+
+
+Main Image
+
+
+
+Gallery Images
+
+
+
+Variant Images
+
+
+
+Color Images
+
+
+
+Size Images
+
+
+
+Admin uploads files.
+
+
+
+NO URL INPUTS.
+
+
+
+Use:
+
+
+
+multipart/form-data
+
+
+
+Upload Endpoint:
+
+
+
+POST /api/uploads
+
+
+
+Supported:
+
+
+
+jpg
+
+jpeg
+
+png
+
+webp
+
+
+
+Validate:
+
+
+
+type
+
+size
+
+security
+
+
+
+Store paths in database.
+
+
+
+---
+
+
+
+# PRODUCT GALLERY
+
+
+
+Product detail page must support:
+
+
+
+* Multiple images
+
+* Thumbnail strip
+
+* Image carousel
+
+* Swipe on mobile
+
+* Zoom on click
+
+* Zoom on hover desktop
+
+* Fullscreen preview
+
+* Variant image switching
+
+
+
+Must work in:
+
+
+
+/products/:id
+
+
+
+/user/products/:id
+
+
+
+/wholesale/products/:id
+
+
+
+---
+
+
+
+# FLASH SALE SYSTEM
+
+
+
+Admin controls:
+
+
+
+/admin/flash-sales
+
+
+
+Admin can:
+
+
+
+* Upload banner
+
+* Add title
+
+* Add subtitle
+
+* Add products
+
+* Add discount
+
+* Start date
+
+* End date
+
+* Activate/deactivate
+
+* Edit
+
+* Delete
+
+
+
+Show flash sale on:
+
+
+
+Public
+
+
+
+User
+
+
+
+Wholesale
+
+
+
+Display:
+
+
+
+* Banner image
+
+* Countdown
+
+* Sale Starts In
+
+* Sale Live
+
+* Sale Ended
+
+
+
+Auto hide after expiry.
+
+
+
+Products inside flash sale show:
+
+
+
+FLASH SALE badge
+
+
+
+Countdown
+
+
+
+Discount %
+
+
+
+---
+
+
+
+# DISCOUNT ENGINE
+
+
+
+Current discounts are incorrect.
+
+
+
+Implement pricing priority:
+
+
+
+1 Flash Sale Discount
+
+
+
+2 Promo Code Discount
+
+
+
+3 Product Discount
+
+
+
+4 Regular Price
+
+
+
+Never apply duplicates.
+
+
+
+Never double-discount.
+
+
+
+Checkout must display:
+
+
+
+Original Price
+
+
+
+Product Discount
+
+
+
+Flash Sale Discount
+
+
+
+Promo Discount
+
+
+
+Final Total
+
+
+
+COD Amount
+
+
+
+---
+
+
+
+# PROMO CODE SYSTEM
+
+
+
+Admin creates promo codes.
+
+
+
+Fields:
+
+
+
+* code
+
+* percentage
+
+* fixed amount
+
+* start date
+
+* end date
+
+* usage limit
+
+* minimum purchase
+
+* active
+
+
+
+User checkout:
+
+
+
+Apply Promo Code
+
+
+
+Valid:
+
+
+
+show success
+
+
+
+Invalid:
+
+
+
+show error
+
+
+
+continue checkout
+
+
+
+---
+
+
+
+# USER PANEL
+
+
+
+Dashboard must contain:
+
+
+
+Admin uploaded carousel
+
+
+
+Search bar
+
+
+
+Category carousel
+
+
+
+Flash sale strip
+
+
+
+Countdown timer
+
+
+
+Product grid
+
+
+
+Wishlist
+
+
+
+Share
+
+
+
+Cart badge
+
+
+
+Recent orders
+
+
+
+Track order button
+
+
+
+Bottom navigation
+
+
+
+Exactly like a shopping application.
+
+
+
+---
+
+
+
+# WHOLESALE PANEL
+
+
+
+Dashboard must contain:
+
+
+
+Admin uploaded wholesale carousel
+
+
+
+Search bar
+
+
+
+Category carousel
+
+
+
+Wholesale flash sale
+
+
+
+Bulk pricing
+
+
+
+MOQ display
+
+
+
+Wholesale cart
+
+
+
+Wishlist
+
+
+
+Share
+
+
+
+Countdown timer
+
+
+
+Bottom navigation
+
+
+
+NOT a plain dashboard.
+
+
+
+---
+
+
+
+# PRODUCT LIKE SYSTEM
+
+
+
+Must work completely.
+
+
+
+User:
+
+
+
+Like product
+
+
+
+Unlike product
+
+
+
+View wishlist
+
+
+
+Wholesale:
+
+
+
+Like product
+
+
+
+Unlike product
+
+
+
+View wishlist
+
+
+
+Persist in database.
+
+
+
+---
+
+
+
+# PRODUCT SHARE SYSTEM
+
+
+
+Share options:
+
+
+
+WhatsApp
+
+
+
+Telegram
+
+
+
+Facebook
+
+
+
+Copy Link
+
+
+
+Native Mobile Share API
+
+
+
+Track share count.
+
+
+
+---
+
+
+
+# CHECKOUT FLOW
+
+
+
+User Checkout:
+
+
+
+Cart
+
+
+
+Address
+
+
+
+Promo
+
+
+
+Summary
+
+
+
+COD
+
+
+
+Place Order
+
+
+
+Success
+
+
+
+Wholesale Checkout:
+
+
+
+Cart
+
+
+
+Address
+
+
+
+Promo
+
+
+
+Summary
+
+
+
+COD
+
+
+
+Place Order
+
+
+
+Success
+
+
+
+Store orders correctly.
+
+
+
+---
+
+
+
+# INVOICE SYSTEM
+
+
+
+Routes:
+
+
+
+/user/orders/:id/invoice
+
+
+
+/wholesale/orders/:id/invoice
+
+
+
+/admin/orders/:id/invoice
+
+
+
+Generate PDF.
+
+
+
+Include:
+
+
+
+Logo
+
+
+
+Company Details
+
+
+
+Customer Details
+
+
+
+Order ID
+
+
+
+Products
+
+
+
+Variants
+
+
+
+Discounts
+
+
+
+Promo Code
+
+
+
+COD Amount
+
+
+
+Status
+
+
+
+QR Code
+
+
+
+Print Support
+
+
+
+Download Support
+
+
+
+---
+
+
+
+# DELIVERY ASSIGNMENT FIX
+
+
+
+Current bug:
+
+
+
+Admin assigns delivery partner
+
+
+
+Delivery partner receives nothing
+
+
+
+Fix completely.
+
+
+
+When assigned:
+
+
+
+Save delivery_partner_id
+
+
+
+Create tracking entry
+
+
+
+Create notification
+
+
+
+Show in delivery dashboard
+
+
+
+Show in delivery orders
+
+
+
+Show in tracking
+
+
+
+---
+
+
+
+# DELIVERY PANEL
+
+
+
+Route:
+
+
+
+/delivery/dashboard
+
+
+
+Must contain:
+
+
+
+Assigned Orders
+
+
+
+Today's Deliveries
+
+
+
+Completed Deliveries
+
+
+
+COD Collection
+
+
+
+Tracking Updates
+
+
+
+Chat Requests
+
+
+
+Notifications
+
+
+
+Order Details
+
+
+
+Status Updates
+
+
+
+---
+
+
+
+# DELIVERY STATUS FLOW
+
+
+
+Buttons:
+
+
+
+Packed
+
+
+
+Dispatched
+
+
+
+Out For Delivery
+
+
+
+Delivered
+
+
+
+Failed Delivery
+
+
+
+Return Picked
+
+
+
+Returned
+
+
+
+Each update:
+
+
+
+Creates tracking record
+
+
+
+Updates order
+
+
+
+Notifies user
+
+
+
+Notifies wholesale
+
+
+
+Notifies admin
+
+
+
+---
+
+
+
+# TRACKING PAGE
+
+
+
+User and Wholesale tracking pages must show:
+
+
+
+Order Confirmed
+
+
+
+Assigned
+
+
+
+Packed
+
+
+
+Dispatched
+
+
+
+Out For Delivery
+
+
+
+Delivered
+
+
+
+Failed
+
+
+
+Returned
+
+
+
+Timeline
+
+
+
+Timestamp
+
+
+
+Delivery Person Name
+
+
+
+Delivery Person Phone
+
+
+
+Live Status
+
+
+
+---
+
+
+
+# CHAT SYSTEM
+
+
+
+Current chat is incomplete.
+
+
+
+When user clicks chat:
+
+
+
+Show:
+
+
+
+Who do you want to contact?
+
+
+
+Buttons:
+
+
+
+Talk To Delivery Partner
+
+
+
+Talk To Admin Support
+
+
+
+If no delivery partner assigned:
+
+
+
+Only Admin Support visible.
+
+
+
+Delivery Partner Chat:
+
+
+
+Messages go to delivery panel.
+
+
+
+Admin Chat:
+
+
+
+Messages go to admin panel.
+
+
+
+Store history.
+
+
+
+Realtime updates.
+
+
+
+Read receipts.
+
+
+
+Online status.
+
+
+
+---
+
+
+
+# REVIEWS SYSTEM
+
+
+
+After order delivered:
+
+
+
+Show:
+
+
+
+Add Feedback
+
+
+
+Add Rating
+
+
+
+Add Review
+
+
+
+Upload Images
+
+
+
+Upload Videos
+
+
+
+Admin moderation.
+
+
+
+Display reviews on product page.
+
+
+
+Average rating calculation.
+
+
+
+Review count calculation.
+
+
+
+---
+
+
+
+# AUTHENTICATION
+
+
+
+Support:
+
+
+
+Phone Login
+
+
+
+Email Login
+
+
+
+Password Login
+
+
+
+Customer:
+
+
+
+Name
+
+
+
+Phone
+
+
+
+Email
+
+
+
+Password
+
+
+
+Wholesale:
+
+
+
+Phone
+
+
+
+Email
+
+
+
+Password
+
+
+
+Admin:
+
+
+
+Phone
+
+
+
+Email
+
+
+
+Password
+
+
+
+Delivery:
+
+
+
+Phone
+
+
+
+Email
+
+
+
+Password
+
+
+
+---
+
+
+
+# HIDDEN PANELS
+
+
+
+Admin Panel must NEVER appear publicly.
+
+
+
+Delivery Panel must NEVER appear publicly.
+
+
+
+
+
+
+
+Protected Routes required.
+
+
+
+Role validation required.
+
+
+
+---
+
+
+
+# ERROR HANDLING
+
+
+
+After all functionality is complete:
+
+
+
+Implement:
+
+
+
+Global Error Boundary
+
+
+
+Retry Button
+
+
+
+Go Home Button
+
+
+
+Friendly Error Screen
+
+
+
+No blank white pages.
+
+
+
+---
+
+
+
+# FINAL VERIFICATION
+
+
+
+DO NOT MARK COMPLETE UNTIL THESE PASS:
+
+
+
+✓ Carousel upload works
+
+
+
+✓ Splash screen upload works
+
+
+
+✓ Product image upload works
+
+
+
+✓ Multiple images work
+
+
+
+✓ Image zoom works
+
+
+
+✓ Flash sale works
+
+
+
+✓ Countdown works
+
+
+
+✓ Promo codes work
+
+
+
+✓ Discounts correct
+
+
+
+✓ User checkout works
+
+
+
+✓ Wholesale checkout works
+
+
+
+✓ Invoice download works
+
+
+
+✓ Delivery assignment works
+
+
+
+✓ Delivery dashboard receives orders
+
+
+
+✓ Tracking updates work
+
+
+
+✓ Chat works
+
+
+
+✓ Reviews work
+
+
+
+✓ Wishlist works
+
+
+
+✓ Share works
+
+
+
+✓ Phone login works
+
+
+
+✓ Email login works
+
+
+
+✓ Admin hidden
+
+
+
+✓ Delivery hidden
+
+
+
+✓ Wholesale protected
+
+
+
+✓ Mobile responsive
+
+
+
+✓ Production ready
+
+
+
+Before marking complete provide:
+
+
+
+1. Screenshot evidence
+
+2. Database verification
+
+3. Route verification
+
+4. Feature verification
+
+5. End-to-end order flow verification
+
+
+
+Only then declare the project complete.
+
+
+
+
+

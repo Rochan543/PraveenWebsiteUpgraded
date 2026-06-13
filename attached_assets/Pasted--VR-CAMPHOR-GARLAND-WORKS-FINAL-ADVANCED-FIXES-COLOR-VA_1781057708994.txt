@@ -1,0 +1,548 @@
+# VR CAMPHOR GARLAND WORKS — FINAL ADVANCED FIXES + COLOR VARIANT PRICING PROMPT
+
+Continue from the existing project.
+
+DO NOT rebuild from scratch.
+
+DO NOT disturb existing working functionality.
+
+DO NOT remove any existing feature.
+
+Only implement and fix the requirements below.
+
+---
+
+# 1. DELIVERY CHAT REPLY BUG
+
+Current issue:
+
+User can send messages to the delivery agent and the delivery agent receives them.
+
+However, when the delivery agent replies:
+
+* Replies are showing in admin conversations
+* Replies are not always showing correctly in user conversations
+
+Required:
+
+Admin Support Chat:
+
+* User ↔ Admin only
+* Wholesale ↔ Admin only
+* Delivery agent must never see admin support conversations
+
+Delivery Support Chat:
+
+* User ↔ Assigned Delivery Agent only
+* Wholesale ↔ Assigned Delivery Agent only
+* Admin must never see delivery support conversations
+* Delivery agent replies must appear in the correct user conversation
+
+Database:
+
+* chat_type = admin_support / delivery_support
+* recipient_role
+* sender_role
+* recipient_id
+* sender_id
+* order_id
+
+API Rules:
+
+Admin API:
+
+* Only admin_support chats
+
+Delivery API:
+
+* Only delivery_support chats
+* Only assigned delivery partner conversations
+
+Testing:
+
+✓ User → Delivery
+
+✓ Delivery → User
+
+✓ Admin cannot see delivery conversations
+
+✓ User → Admin
+
+✓ Admin → User
+
+✓ Delivery cannot see admin conversations
+
+---
+
+# 2. PRODUCT COLOR VARIANT PRICE + IMAGE SET FIX
+
+IMPORTANT:
+
+Do NOT use SKU as customer selection.
+
+Customer should simply select a color.
+
+The selected color automatically changes:
+
+* Images
+* Price
+* Discount
+* Wholesale Price
+* Stock
+
+Example:
+
+Product: Wedding Garland
+
+Variant Red:
+
+* 4 Images
+* Retail Price ₹699
+* Discount Price ₹599
+* Wholesale Price ₹520
+* Stock 10
+
+Variant Gold:
+
+* 4 Images
+* Retail Price ₹899
+* Discount Price ₹799
+* Wholesale Price ₹700
+* Stock 5
+
+Variant White:
+
+* 3 Images
+* Retail Price ₹749
+* Discount Price ₹649
+* Wholesale Price ₹600
+* Stock 8
+
+---
+
+## Admin Product Form
+
+For each variant:
+
+* Color Name
+* Color Preview (hex optional)
+* Multiple Images
+* Retail Price
+* Discount Price
+* Wholesale Price
+* Stock Quantity
+* Active/Inactive
+
+SKU can exist internally but should NOT be visible to customers.
+
+---
+
+## Product Detail Page
+
+When customer selects a color:
+
+Automatically:
+
+* Change image gallery
+* Change main image
+* Change thumbnails
+* Change retail price
+* Change discount price
+* Change wholesale price
+* Change stock availability
+
+Example:
+
+Select Red:
+
+* Show Red images
+* Show ₹699
+
+Select Gold:
+
+* Show Gold images
+* Show ₹899
+
+Select White:
+
+* Show White images
+* Show ₹749
+
+---
+
+## Cart Behavior
+
+Store:
+
+* product_id
+* variant_id
+* selected_color
+* selected_variant_images
+* selected_variant_price
+* quantity
+
+Cart Example:
+
+Wedding Garland
+
+Color: Gold
+
+Price: ₹899
+
+---
+
+## Checkout Behavior
+
+Checkout must use:
+
+* Selected color variant
+* Selected variant images
+* Selected variant pricing
+
+Never use base product pricing if variant selected.
+
+---
+
+## Invoice Behavior
+
+Invoice must show:
+
+Product: Wedding Garland
+
+Variant: Gold
+
+Price: ₹899
+
+Quantity: 1
+
+---
+
+## Order Storage
+
+Store:
+
+* product_id
+* variant_id
+* selected_color
+* selected_price
+* selected_image
+
+This prevents future price changes from affecting old orders.
+
+Testing:
+
+✓ Color changes image set
+
+✓ Color changes pricing
+
+✓ Cart uses variant price
+
+✓ Checkout uses variant price
+
+✓ Invoice shows variant
+
+✓ Orders show variant
+
+---
+
+# 3. RETURN SYSTEM CHANGE
+
+Disable direct returns.
+
+User cannot directly return products.
+
+New Flow:
+
+Step 1:
+
+Raise Return Ticket
+
+Fields:
+
+* Order ID
+* Product ID
+* Issue Type
+* Explanation
+* Image Proof
+* Video Proof
+* Preferred Resolution
+
+Status:
+
+* Pending
+* Approved
+* Rejected
+* Assigned
+* Picked
+* Completed
+
+---
+
+Step 2:
+
+Admin Review
+
+Admin can:
+
+* Approve
+* Reject
+* Ask for more details
+* Assign delivery partner
+
+---
+
+Step 3:
+
+Only after approval:
+
+Return becomes active.
+
+Delivery Agent receives pickup assignment.
+
+Delivery Agent statuses:
+
+* Return Assigned
+* Return Picked
+* Return Delivered Back
+* Return Failed
+
+---
+
+# 4. RECOMMENDED PRODUCTS
+
+Add below product details:
+
+* Recommended Products
+* Similar Products
+* Related Category Products
+* Flash Sale Products
+
+Cards:
+
+* Image
+* Name
+* Rating
+* Price
+* Wishlist
+* Share
+* Add to Cart
+
+Works in:
+
+* Public
+* User
+* Wholesale
+
+---
+
+# 5. CUSTOMER REVIEWS + TESTIMONIALS
+
+After delivered order:
+
+Customer can:
+
+* Give Rating
+* Write Review
+* Upload Images
+* Upload Video
+
+Review Status:
+
+Pending
+
+---
+
+Admin Moderation:
+
+* Approve
+* Reject
+* Hide
+* Delete
+
+Only approved reviews visible.
+
+---
+
+Product Review UI:
+
+* Average Rating
+* Review Count
+* Verified Purchase Badge
+* Images
+* Videos
+
+Beautiful ecommerce review design.
+
+---
+
+Testimonials:
+
+Admin can mark approved reviews as testimonials.
+
+Testimonials appear on:
+
+* Homepage
+* About Page
+* Public Sections
+
+---
+
+# 6. FLASH SALE IMAGE FIX
+
+Current issue:
+
+Text appears.
+
+Countdown appears.
+
+Banner image does not.
+
+Fix:
+
+Show:
+
+* Uploaded Banner Image
+* Sale Title
+* Subtitle
+* Countdown
+* Product Section
+
+Works in:
+
+* Public
+* User
+* Wholesale
+
+Fallback only if image missing.
+
+---
+
+# 7. AUTHENTICATED BACK BUTTON BUG
+
+Current issue:
+
+Logged-in user presses back.
+
+Public UI appears.
+
+Logout appears incorrectly.
+
+Fix:
+
+If authenticated:
+
+User:
+
+* Redirect to user dashboard
+
+Wholesale:
+
+* Redirect to wholesale dashboard
+
+Admin:
+
+* Redirect to admin dashboard
+
+Delivery:
+
+* Redirect to delivery dashboard
+
+No mixed layouts.
+
+No public layout with logout.
+
+---
+
+# 8. PERFORMANCE OPTIMIZATION
+
+Improve loading speed:
+
+* Skeleton loaders
+* React Query caching
+* Prefetch dashboard data
+* Cloudinary optimization
+* Lazy loading
+* Optimized images
+* Stale time
+* Cache time
+* Infinite scroll
+* Avoid unnecessary refetches
+
+Target:
+
+* Dashboard instant load
+* Product page instant load
+* Checkout instant load
+
+---
+
+# 9. SMOOTH UI EXPERIENCE
+
+Improve:
+
+* Carousel transitions
+* Add to cart animation
+* Loading states
+* Better toasts
+* Better empty states
+* Better errors
+* Smooth modals
+* Smooth navigation
+
+Website should feel like a polished ecommerce application.
+
+---
+
+# 10. SECURITY MUST REMAIN STRONG
+
+Maintain:
+
+* Role-based security
+* Ownership checks
+* Chat privacy
+* Cloudinary-only storage
+* Rate limiting
+* Helmet
+* Security headers
+* XSS protection
+* SQL injection protection
+* Admin API protection
+* Delivery assignment restrictions
+
+---
+
+# FINAL TESTING REQUIRED
+
+Do not mark complete until:
+
+✓ Delivery chat works
+
+✓ Admin chat works
+
+✓ Color variants work
+
+✓ Variant pricing works
+
+✓ Cart stores variants
+
+✓ Checkout stores variants
+
+✓ Invoice stores variants
+
+✓ Return ticket flow works
+
+✓ Reviews work
+
+✓ Testimonials work
+
+✓ Flash sale image appears
+
+✓ Back navigation fixed
+
+✓ Dashboard loads instantly
+
+✓ Product pages load instantly
+
+✓ Security checks pass
+
+Provide screenshots and verification for every test.

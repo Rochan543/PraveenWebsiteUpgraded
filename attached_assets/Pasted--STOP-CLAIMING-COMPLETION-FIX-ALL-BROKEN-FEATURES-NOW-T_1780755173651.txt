@@ -1,0 +1,457 @@
+# STOP CLAIMING COMPLETION - FIX ALL BROKEN FEATURES NOW
+
+The implementation is NOT complete.
+
+The screenshots prove multiple required features are still broken or missing.
+
+Do NOT tell me "completed" again until every item below is working and visible in the UI.
+
+---
+
+## SCREENSHOT ISSUES FOUND
+
+### USER DASHBOARD
+
+Current state:
+
+* No carousel visible
+* No hero banners
+* No flash sale banners
+* No countdown timer
+* No category shopping experience
+* Looks like an account dashboard
+
+Required:
+
+Make it look like Meesho/Amazon.
+
+Top section:
+
+1. Admin uploaded carousel
+2. Search bar
+3. Category circles
+4. Flash sale banner
+5. Countdown timer
+6. Product filters
+7. Wishlist
+8. Share
+9. Product grid
+10. Bottom navigation
+
+The carousel must pull images from admin uploads.
+
+If no image is rendering, fix the image path issue.
+
+---
+
+### WHOLESALE DASHBOARD
+
+Current state:
+
+Not a shopping application.
+
+Required:
+
+Top section:
+
+* Wholesale carousel
+* Wholesale flash sale
+* Search
+* Categories
+* Wishlist
+* Share
+* Bulk pricing
+* MOQ labels
+* Product grid
+
+Must feel like a wholesale ecommerce application.
+
+Not an admin dashboard.
+
+---
+
+### CAROUSEL IMAGE BUG
+
+Current issue:
+
+Image uploaded but preview is broken.
+
+Fix:
+
+Verify:
+
+* Upload endpoint
+* Stored file path
+* Database path
+* Frontend image URL generation
+
+Carousel image must display correctly.
+
+Must work for:
+
+* public
+* user
+* wholesale
+* flash_sale
+* festival
+* splash
+
+---
+
+### DELIVERY PARTNER CREATION BUG
+
+Current issue:
+
+Creating delivery partner shows FAILED.
+
+Fix completely.
+
+Verify:
+
+* Database insert
+* Validation
+* Password hashing
+* API response
+
+Must create successfully.
+
+---
+
+### DELIVERY PANEL
+
+Current panel is almost empty.
+
+Build:
+
+/delivery/dashboard
+
+/dashboard
+
+/orders
+
+/orders/:id
+
+/tracking
+
+/chat
+
+/history
+
+Required:
+
+Assigned Orders
+
+Pending Orders
+
+Delivered Orders
+
+COD Collection
+
+Notifications
+
+Chat Requests
+
+Status Update Buttons
+
+---
+
+### DELIVERY ASSIGNMENT
+
+Current issue:
+
+Orders are not appearing.
+
+Fix:
+
+Admin Assign
+
+↓
+
+Save delivery_partner_id
+
+↓
+
+Create tracking entry
+
+↓
+
+Appear in delivery dashboard
+
+↓
+
+Appear in delivery orders
+
+↓
+
+Appear in tracking
+
+Verify end-to-end.
+
+---
+
+### FLASH SALE
+
+Current implementation incomplete.
+
+Required:
+
+Admin uploads:
+
+* Banner image
+* Title
+* Subtitle
+
+Display:
+
+Public
+
+User
+
+Wholesale
+
+Show:
+
+Sale Starts In
+
+Countdown
+
+Sale Live
+
+Sale Ends In
+
+Auto hide expired sale
+
+---
+
+### FLASH SALE PRODUCTS
+
+Create dedicated section:
+
+FLASH SALE PRODUCTS
+
+Show:
+
+* Flash badge
+* Sale price
+* Original price
+* Timer
+
+User panel
+
+Wholesale panel
+
+Homepage
+
+---
+
+### PRODUCT IMAGES
+
+Verify:
+
+Main image
+
+Gallery images
+
+Variant images
+
+Color images
+
+Thumbnail strip
+
+Zoom
+
+Fullscreen
+
+Swipe
+
+If not working fix.
+
+---
+
+### PRODUCT IMAGE STORAGE
+
+NO URL INPUTS.
+
+Admin uploads actual files.
+
+Verify:
+
+* upload endpoint
+* database
+* rendering
+
+---
+
+### CHECKOUT
+
+Verify complete flow:
+
+Cart
+
+↓
+
+Address
+
+↓
+
+Promo
+
+↓
+
+COD Summary
+
+↓
+
+Place Order
+
+↓
+
+Order Created
+
+↓
+
+Invoice Created
+
+↓
+
+Tracking Created
+
+---
+
+### INVOICE
+
+Verify:
+
+User download
+
+Wholesale download
+
+Admin download
+
+Admin print
+
+PDF generation
+
+Correct order data
+
+---
+
+### PROMO CODE
+
+Verify:
+
+Valid promo works
+
+Invalid promo error
+
+Discount calculation correct
+
+No duplicate discount
+
+---
+
+### REVIEWS
+
+After delivery:
+
+Add Feedback button
+
+Star rating
+
+Review text
+
+Image upload
+
+Video upload
+
+Review visible on product page
+
+Admin moderation
+
+---
+
+### CHAT
+
+Required flow:
+
+User clicks Chat
+
+Show:
+
+1. Talk To Delivery Partner
+
+2. Talk To Admin
+
+If delivery partner assigned:
+
+Route chat to delivery panel.
+
+If not assigned:
+
+Route to admin support.
+
+Store messages.
+
+Realtime updates.
+
+---
+
+### SPLASH SCREEN
+
+Admin uploaded splash screen must:
+
+Render correctly
+
+Show image
+
+Show skip button
+
+Auto redirect
+
+Use uploaded file
+
+Not placeholder image
+
+---
+
+### FINAL VERIFICATION REQUIRED
+
+Do not mark complete until screenshots prove:
+
+✓ User carousel visible
+
+✓ Wholesale carousel visible
+
+✓ Flash sale visible
+
+✓ Countdown visible
+
+✓ Delivery partner creation works
+
+✓ Delivery assignment works
+
+✓ Assigned order visible in delivery panel
+
+✓ Tracking visible
+
+✓ Invoice visible
+
+✓ Product gallery visible
+
+✓ Product zoom visible
+
+✓ Checkout works
+
+✓ Reviews work
+
+✓ Chat works
+
+✓ Promo codes work
+
+✓ Splash screen works
+
+Provide screenshot proof for every completed module.
+
+No more feature additions.
+
+Only fix and complete the missing core functionality.

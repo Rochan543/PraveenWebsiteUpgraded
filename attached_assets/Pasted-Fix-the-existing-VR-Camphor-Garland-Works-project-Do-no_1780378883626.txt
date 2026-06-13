@@ -1,0 +1,240 @@
+Fix the existing VR Camphor Garland Works project. Do not rebuild only basic UI. Fix all wrong routing, missing pages, missing invoice, missing flash sale, and incomplete user/wholesale flow.
+
+CRITICAL PROBLEMS TO FIX:
+
+1. Wrong Routing Bug
+- In wholesale panel, “Browse Wholesale Catalog” must go to wholesale products page, NOT admin dashboard.
+- “Purchase History” must go to wholesale orders page, NOT admin panel.
+- User panel “Start Shopping” must not go to public/normal wrong page.
+- User dashboard itself must show products directly.
+- User panel must have its own product listing, cart, checkout, orders, tracking, invoice, returns.
+- Wholesale panel must have its own product listing, cart, checkout, orders, tracking, invoice.
+- No user/wholesale button should redirect to admin routes.
+
+2. User Panel Must Show Products
+After login, user dashboard should show:
+- Flash sale banner with countdown
+- Category row
+- Product grid
+- Product cards
+- Add to cart
+- View product
+- Cart badge
+- Recent orders section below
+Do not show only “Start Shopping”.
+
+3. Wholesale Panel Must Show Products
+Wholesale dashboard should show:
+- Wholesale flash sale with countdown
+- Compact categories
+- Wholesale product grid
+- Wholesale pricing
+- Add to cart
+- View product
+- Purchase history
+- Tracking
+- Invoice download
+
+4. Flash Sale Missing
+Build real flash sale system:
+- Admin creates flash sale
+- Add sale title
+- Add banner image
+- Add discount
+- Select products
+- Start date/time
+- End date/time
+- Show countdown timer in public, user, and wholesale panels
+- Sale should auto-hide after time ends
+- Product price should show sale price during active sale
+
+5. Category UI Fix
+Current category cards are too big.
+Decrease category card width and height.
+Make them Meesho-like:
+- Small rounded category image
+- Label below
+- Horizontal scroll on mobile
+- Clean grid on desktop
+- Less height
+- Better spacing
+
+6. Invoice System Missing
+Create complete invoice system:
+User:
+- My Orders page
+- Order details page
+- Download invoice button
+- Invoice PDF download
+
+Wholesale:
+- Purchase history page
+- Order details page
+- Download invoice button
+- Invoice PDF download
+
+Admin:
+- Orders page must have Generate Invoice button
+- View Invoice page
+- Print package invoice button
+- Download invoice PDF
+Invoice must include:
+- VR Camphor Garland Works
+- Order ID
+- Customer name
+- Phone
+- Shipping address
+- Product names
+- Quantity
+- Price
+- Discount
+- COD total
+- Date
+- Status
+
+7. Tracking Page Missing
+Create real tracking pages:
+- /user/orders/:orderId/tracking
+- /wholesale/orders/:orderId/tracking
+- /delivery/orders/:orderId
+Tracking timeline:
+- Order Confirmed
+- Packed
+- Out for Delivery
+- Delivered
+- Return Picked
+- Failed Delivery
+Show timestamp for every status.
+Show delivery partner name and phone if assigned.
+
+8. Delivery Partner Panel Incomplete
+Delivery partner panel must include:
+- Assigned orders
+- Order details
+- Customer address
+- Customer phone
+- COD amount
+- Product list
+- Update status buttons
+- Print package invoice
+- Delivery history
+
+9. Admin Panel Missing Pages
+Add/fix these admin pages:
+- Revenue dashboard
+- Invoice generator
+- Package invoice print page
+- Flash sale management
+- Festival banner management
+- Discount management
+- Return management
+- Password reset manager
+- Policy content manager
+- Delivery assignment page
+
+10. Product Management
+Admin product form must support:
+- Multiple images
+- Multiple colors
+- Multiple variants
+- Normal price
+- Wholesale price
+- Stock
+- Category
+- Discount
+- Public visibility
+- User visibility
+- Wholesale visibility
+- Flash sale selection
+
+11. Separate Product Visibility
+Public products, user products, and wholesale products must be separate by visibility flag.
+- Public website shows public products
+- User panel shows user products
+- Wholesale panel shows wholesale products
+Do not mix admin products incorrectly.
+
+12. Cart and COD Checkout
+User and wholesale must have separate cart flow:
+- Add to cart
+- Update quantity
+- Remove item
+- Add shipping address
+- Place COD order
+- Generate order ID
+- Store order in database
+- Show in admin panel
+- Show in user/wholesale order history
+
+13. Return System
+User return page:
+- Select delivered order
+- Select product
+- Enter reason
+- Submit return request
+
+Admin:
+- View return requests
+- Approve/reject
+- Assign delivery partner for pickup
+
+Delivery:
+- Mark return picked
+
+14. Chat System
+Keep bottom-right chat.
+Fix it completely:
+- User to admin
+- Wholesale to admin
+- Admin replies
+- Admin online/offline
+- “Admin connected”
+- Store chat history
+
+15. Policy Pages
+Ensure these pages exist and links work:
+- Terms and Conditions
+- Privacy Policy
+- Return Policy
+- Shipping Policy
+- FAQ
+- Contact
+- About
+
+16. UI Requirement
+Make UI clean like Meesho reference:
+- Purple/maroon theme
+- Product cards with image, price, discount, rating
+- Cart badge
+- Category row
+- Flash sale banner
+- Sale popup
+- Order details layout
+- Mobile bottom navigation
+- Smooth responsive design
+
+17. Testing Requirement
+Before saying complete, test all:
+- User login
+- User dashboard shows products
+- User add to cart
+- User COD order
+- User tracking page
+- User invoice download
+- Wholesale dashboard product view
+- Wholesale add to cart
+- Wholesale COD order
+- Wholesale tracking
+- Wholesale invoice
+- Admin create flash sale
+- Flash sale countdown visible
+- Admin generate invoice
+- Admin print package invoice
+- Admin assign delivery partner
+- Delivery partner status update
+- Return request
+- Chat
+- Policy pages
+- No wrong route to admin dashboard
+
+Do not mark complete until all these are fixed and working.

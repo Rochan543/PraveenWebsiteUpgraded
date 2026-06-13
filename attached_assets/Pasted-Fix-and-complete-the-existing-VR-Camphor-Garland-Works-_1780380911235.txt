@@ -1,0 +1,390 @@
+Fix and complete the existing VR Camphor Garland Works project into a fully production-ready website.
+
+DO NOT rebuild only basic pages.
+DO NOT leave placeholders.
+DO NOT skip invoice, checkout, tracking, delivery, wholesale, admin, or user flows.
+DO NOT say complete until every test below passes.
+
+Website:
+VR Camphor Garland Works
+
+Business:
+Marriage ornaments, camphor garlands, wedding garlands, pooja ornaments, traditional marriage accessories.
+
+Payment:
+Only COD / Cash on Delivery.
+No payment gateway.
+
+UI RULE:
+Public panel, User panel, and Wholesale panel should use the same Meesho-like shopping interface style:
+- Search bar
+- Category carousel
+- Product filters
+- Product grid
+- Flash sale banner
+- Countdown timer
+- Product cards
+- Cart badge
+- Product details
+- Checkout
+- Order details
+- Bottom navigation on mobile
+
+But functionality and routes must be separate:
+- Public route: /products
+- User route: /user/products
+- Wholesale route: /wholesale/products
+
+Admin panel and Delivery panel must be hidden.
+They should not appear in public navbar.
+Only direct secure login routes:
+- /admin/login
+- /delivery/login
+
+MAIN ISSUES TO FIX:
+
+1. USER PANEL
+After login, user dashboard must not show only empty dashboard.
+It must show full shopping UI:
+- Welcome banner
+- Flash sale with countdown
+- Category carousel
+- Product filters
+- Recommended products
+- Add to cart
+- View product
+- Cart badge
+- COD checkout
+- Order history
+- Tracking
+- Invoice download
+- Return request
+
+User pages required:
+- /user/dashboard
+- /user/products
+- /user/products/:id
+- /user/cart
+- /user/checkout
+- /user/orders
+- /user/orders/:id
+- /user/orders/:id/tracking
+- /user/orders/:id/invoice
+- /user/returns
+- /user/addresses
+- /user/profile
+
+2. WHOLESALE PANEL
+Wholesale dashboard must not be plain.
+It must use the same shopping interface style with wholesale functionality:
+- Image carousel
+- Welcome wholesale banner
+- Flash sale with countdown
+- Wholesale category carousel
+- Wholesale product filters
+- Wholesale product grid
+- Wholesale pricing
+- Add to cart
+- COD checkout
+- Purchase history
+- Tracking
+- Invoice download
+- Business profile
+- Change password
+
+Wholesale pages required:
+- /wholesale/dashboard
+- /wholesale/products
+- /wholesale/products/:id
+- /wholesale/cart
+- /wholesale/checkout
+- /wholesale/orders
+- /wholesale/orders/:id
+- /wholesale/orders/:id/tracking
+- /wholesale/orders/:id/invoice
+- /wholesale/profile
+- /wholesale/change-password
+
+Fix wrong redirects:
+- Browse Wholesale Catalog must go to /wholesale/products
+- My Purchase History must go to /wholesale/orders
+- Cart must go to /wholesale/cart
+- No wholesale button should go to admin dashboard
+
+3. CHECKOUT PAGE
+Create complete checkout for user and wholesale:
+- Cart items
+- Quantity update
+- Remove item
+- Shipping address selection
+- Add new address
+- COD confirmation
+- Order summary
+- Place order button
+- Auto order ID generation
+- Save order to database
+- Redirect to order success page
+- Order appears in admin panel
+
+4. INVOICE SYSTEM
+Invoice is mandatory.
+
+User:
+- Download invoice from order details
+- Invoice page at /user/orders/:id/invoice
+
+Wholesale:
+- Download invoice from purchase history
+- Invoice page at /wholesale/orders/:id/invoice
+
+Admin:
+- Generate invoice button in orders
+- View invoice
+- Download invoice PDF
+- Print package invoice
+
+Invoice must include:
+- VR Camphor Garland Works
+- Order ID
+- Date
+- Customer name
+- Phone
+- Address
+- Product names
+- Quantity
+- Price
+- Discount
+- COD total
+- Order status
+
+5. TRACKING SYSTEM
+Create real tracking pages:
+- /user/orders/:id/tracking
+- /wholesale/orders/:id/tracking
+- /delivery/orders/:id
+
+Timeline must show:
+- Order Confirmed
+- Packed
+- Out for Delivery
+- Delivered
+- Return Picked
+- Failed Delivery
+With timestamps.
+
+Show:
+- Delivery partner name
+- Delivery partner phone
+- Shipping address
+- Latest status
+
+6. DELIVERY PARTNER PANEL
+Delivery panel is currently almost empty. Complete it.
+
+Pages:
+- /delivery/dashboard
+- /delivery/orders
+- /delivery/orders/:id
+- /delivery/history
+
+Features:
+- Assigned orders
+- Customer name
+- Phone
+- Address
+- Product list
+- COD amount
+- Print package invoice
+- Update status buttons:
+  - Packed
+  - Out for Delivery
+  - Delivered
+  - Return Picked
+  - Failed Delivery
+- Delivery history
+- Live location update support
+
+7. ADMIN PANEL
+Admin must control everything.
+
+Required admin pages:
+- Dashboard
+- Orders
+- Products
+- Categories
+- Users
+- Wholesale applications
+- Wholesale accounts
+- Delivery partners
+- Flash sales
+- Festival banners
+- Discounts
+- Returns
+- Chat
+- Invoice generator
+- Revenue dashboard
+- Policy manager
+
+Admin must be able to:
+- Add/edit/delete products
+- Add multiple product images
+- Add product colors
+- Add product variants
+- Add normal price
+- Add wholesale price
+- Add stock
+- Select visibility:
+  - Public
+  - User
+  - Wholesale
+- Create flash sale
+- Set sale timer
+- Select sale products
+- Add discount
+- Generate invoice
+- Print package invoice
+- Assign delivery partner
+- Approve/reject returns
+- Approve wholesale applications
+- Generate wholesale login credentials
+- Reset user/wholesale passwords
+- View revenue
+
+8. FLASH SALE
+Flash sale must look beautiful like Meesho reference.
+It must appear in:
+- Public homepage
+- User dashboard/products
+- Wholesale dashboard/products
+
+Flash sale must include:
+- Banner
+- Discount
+- Countdown timer
+- Sale products
+- Auto hide after expiry
+- Product sale price
+
+9. CATEGORIES UI
+Current categories are too large/plain.
+Fix:
+- Smaller width and height
+- Image-based round cards
+- Label below
+- Horizontal scroll on mobile
+- Clean compact grid on desktop
+- Similar to Meesho category UI
+
+10. PUBLIC PANEL
+Public website should be only showcase + shopping interface:
+- Home
+- Categories
+- Products
+- Product details
+- Cart
+- Wholesale application
+- About
+- Contact
+- FAQ
+- Terms
+- Privacy
+- Return Policy
+- Shipping Policy
+
+11. WHOLESALE APPLICATION FLOW
+- Public user applies
+- Token auto-generated
+- Show token clearly
+- Application goes to admin
+- Admin approves/rejects
+- Admin generates login credentials
+- Wholesale user logs in
+- Wholesale product prices are different from user prices
+
+12. CHAT
+Real-time chat:
+- Bottom-right chat widget
+- User to admin
+- Wholesale to admin
+- Admin reply dashboard
+- Online/offline status
+- “Admin connected”
+- Store chat history
+
+13. RETURN SYSTEM
+User:
+- Select delivered order
+- Select product
+- Submit reason
+
+Admin:
+- Approve/reject return
+- Assign delivery partner
+
+Delivery:
+- Mark return picked
+
+14. HIDDEN ADMIN AND DELIVERY
+Admin and delivery routes must be hidden from public UI.
+No public navbar links.
+Only protected login URLs:
+- /admin/login
+- /delivery/login
+
+15. DATABASE
+Use real database data, not dummy UI only.
+
+Tables:
+- users
+- admins
+- wholesale_applications
+- wholesale_users
+- delivery_partners
+- categories
+- products
+- product_images
+- product_variants
+- carts
+- cart_items
+- orders
+- order_items
+- addresses
+- invoices
+- returns
+- flash_sales
+- festival_banners
+- discounts
+- chats
+- chat_messages
+- tracking_updates
+- revenue_logs
+- policies
+
+16. FINAL TESTING
+Before final response, test:
+- Public product browsing
+- User login
+- User dashboard product grid
+- User add to cart
+- User checkout COD
+- User order tracking
+- User invoice download
+- Wholesale login
+- Wholesale dashboard shopping UI
+- Wholesale add to cart
+- Wholesale checkout COD
+- Wholesale invoice download
+- Admin create product
+- Admin create flash sale
+- Admin generate invoice
+- Admin assign delivery partner
+- Delivery partner sees assigned order
+- Delivery updates status
+- Tracking updates for user
+- Return request works
+- Chat works
+- Policy pages work
+- Admin/delivery hidden from public navbar
+- No wrong redirects to admin dashboard
+
+Final output must include complete production-ready code, setup steps, database schema, API routes, and seed credentials.

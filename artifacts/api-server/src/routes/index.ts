@@ -1,0 +1,48 @@
+import { Router, type IRouter } from "express";
+import healthRouter from "./health";
+import authRouter from "./auth";
+import categoriesRouter from "./categories";
+import productsRouter from "./products";
+import cartRouter from "./cart";
+import ordersRouter from "./orders";
+import addressesRouter from "./addresses";
+import wholesaleRouter from "./wholesale";
+import chatRouter from "./chat";
+import flashSalesRouter from "./flash-sales";
+import invoicesRouter from "./invoices";
+import trackingRouter from "./tracking";
+import returnsRouter from "./returns";
+import deliveryRouter from "./delivery";
+import usersRouter from "./users";
+import dashboardRouter from "./dashboard";
+import promoCodesRouter from "./promo-codes";
+import carouselsRouter from "./carousels";
+import uploadsRouter from "./uploads";
+import reviewsRouter from "./reviews";
+import likesRouter from "./likes";
+
+const router: IRouter = Router();
+
+router.use(healthRouter);
+router.use(authRouter);
+router.use(uploadsRouter);
+router.use(categoriesRouter);
+router.use(productsRouter);
+router.use(reviewsRouter);
+router.use(likesRouter);
+router.use(cartRouter);
+router.use(ordersRouter);
+router.use(addressesRouter);
+router.use(wholesaleRouter);
+router.use(chatRouter);
+router.use(flashSalesRouter);
+router.use(invoicesRouter);
+router.use(trackingRouter);
+router.use(returnsRouter);
+router.use(deliveryRouter);
+router.use(usersRouter);
+router.use(dashboardRouter);
+router.use(promoCodesRouter);
+router.use(carouselsRouter);
+
+export default router;

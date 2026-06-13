@@ -1,0 +1,352 @@
+# VR CAMPHOR GARLAND WORKS — FINAL FIX PROMPT
+
+Do not add push notifications or any new optional feature.
+
+The project is still incomplete. Continue from existing codebase and fix only the remaining broken/missing core features.
+
+## Current confirmed completed items
+
+These are already added:
+
+* Delivery layout rebuilt
+* Delivery dashboard/orders/history/chat pages added
+* Delivery summary endpoint improved
+* Flash sale product sections added in user/wholesale/public
+* Like/share/wishlist added
+* Admin carousel page exists
+* File upload components exist
+
+But the actual project is NOT complete because important features are still not visible or not verified.
+
+---
+
+# 1. USER DASHBOARD MUST BE FIXED
+
+Current problem:
+User dashboard still has no carousel and no visible flash sale banner/countdown.
+
+Fix `/user/dashboard`.
+
+It must show in this exact order:
+
+1. Top search bar
+2. Admin-uploaded USER carousel images
+3. Flash sale banner with countdown
+4. Category carousel
+5. Product filters
+6. Flash sale products section
+7. Recommended products grid
+8. Wishlist/like icon
+9. Share icon
+10. Cart badge
+11. Bottom navigation on mobile
+
+Important:
+
+* If user carousel has no database rows, create seed/demo carousel or show fallback banner.
+* Do not show empty carousel space.
+* Carousel image must render correctly from uploaded file path.
+* Dashboard must look like Meesho shopping UI, not account dashboard.
+
+---
+
+# 2. WHOLESALE DASHBOARD MUST BE FIXED
+
+Fix `/wholesale/dashboard`.
+
+It must show:
+
+1. Wholesale search bar
+2. Admin-uploaded WHOLESALE carousel images
+3. Wholesale flash sale banner with countdown
+4. Category carousel
+5. Wholesale product filters
+6. Flash sale products section
+7. Wholesale product grid
+8. MOQ/bulk price labels
+9. Wishlist/like icon
+10. Share icon
+11. Cart badge
+12. Bottom navigation
+
+Important:
+
+* If wholesale carousel has no rows, seed/demo one or show fallback.
+* UI must be shopping style, not plain dashboard.
+
+---
+
+# 3. CAROUSEL IMAGE RENDERING BUG
+
+Admin carousel image is uploaded but image preview/rendering is broken.
+
+Fix:
+
+* Upload endpoint path
+* Stored file path
+* Static file serving
+* Frontend image URL builder
+* Image preview in admin
+* Image display in user/wholesale/public
+
+Test these placements:
+
+* public
+* user
+* wholesale
+* flash_sale
+* festival
+* splash
+
+Every uploaded image must display correctly.
+
+---
+
+# 4. FLASH SALE BANNER AND TIMER
+
+Flash sale must be visible in:
+
+* Public homepage
+* User dashboard
+* Wholesale dashboard
+* User products page
+* Wholesale products page
+
+Must show:
+
+* Uploaded flash sale banner
+* “Sale Starts In” before start
+* “Sale Live” during sale
+* Countdown hours/minutes/seconds
+* Auto-hide after expiry
+* Flash sale product section
+* Flash sale badge on products
+
+If no flash sale exists, seed one for testing.
+
+---
+
+# 5. PRODUCT MULTIPLE IMAGES
+
+Admin product form must support real uploaded images:
+
+* Main image
+* Multiple gallery images
+* Variant/color images
+
+Product detail pages must show:
+
+* Main image
+* Thumbnail carousel
+* Click thumbnail to change image
+* Zoom on hover/click
+* Fullscreen preview
+* Swipe on mobile
+
+Must work in:
+
+* `/products/:id`
+* `/user/products/:id`
+* `/wholesale/products/:id`
+
+If there is no product with multiple images, seed one product with 3–4 uploaded/demo images.
+
+---
+
+# 6. USER ORDER FLOW VERIFICATION
+
+Complete and verify:
+
+1. User login
+2. Product visible in user dashboard
+3. Add to cart
+4. Apply promo code
+5. Checkout COD
+6. Order created
+7. Order appears in user orders
+8. Invoice download works
+9. Tracking page works
+
+Do not mark complete until this works.
+
+---
+
+# 7. WHOLESALE ORDER FLOW VERIFICATION
+
+Complete and verify:
+
+1. Wholesale login
+2. Wholesale products visible
+3. Add to cart
+4. Apply promo code
+5. Checkout COD
+6. Order created
+7. Purchase history shows order
+8. Invoice download works
+9. Tracking page works
+
+---
+
+# 8. DELIVERY FLOW MUST WORK END-TO-END
+
+Current delivery panel shows zero assigned orders.
+
+Fix and verify:
+
+1. Admin assigns delivery partner to an order
+2. `delivery_partner_id` saved in database
+3. Tracking entry created: “Assigned to delivery partner”
+4. Order appears in delivery dashboard
+5. Order appears in delivery orders page
+6. Delivery partner opens order detail
+7. Delivery partner updates status:
+
+   * Packed
+   * Out for Delivery
+   * Delivered
+   * Failed Delivery
+   * Return Picked
+8. User/wholesale tracking updates immediately
+
+Delivery dashboard must show real assigned orders, not zero.
+
+---
+
+# 9. DELIVERY PANEL UI
+
+Delivery panel must contain:
+
+* Dashboard
+* Orders
+* History
+* Chat
+* Assigned orders
+* Customer name
+* Customer phone
+* Shipping address
+* Product images
+* Product list
+* COD amount
+* Status buttons
+* Print package invoice
+
+Do not leave empty pages.
+
+---
+
+# 10. DELIVERY CHAT
+
+When user/wholesale clicks chat, first show:
+
+“Who do you want to contact?”
+
+Buttons:
+
+* Talk to Admin Support
+* Talk to Delivery Partner
+
+Rules:
+
+* If delivery partner assigned, show both buttons.
+* If no delivery partner assigned, show only Admin Support.
+* Delivery chat messages must appear in delivery panel.
+* Delivery partner can reply.
+* Store chat history.
+
+---
+
+# 11. REVIEWS AFTER DELIVERY
+
+After order delivered:
+
+* User orders page shows Add Feedback
+* User can add star rating
+* User can write review
+* User can upload review image/video
+* Review appears on product detail page
+* Admin can approve/reject/hide/delete review
+
+---
+
+# 12. PROMO CODE AND DISCOUNT FIX
+
+Verify discount priority:
+
+1. Flash sale discount
+2. Promo code discount
+3. Product discount
+4. Regular price
+
+Checkout must show:
+
+* Original price
+* Product discount
+* Flash sale discount
+* Promo discount
+* Final COD total
+
+Invalid promo code:
+
+* Show error
+* Continue with normal discount
+
+---
+
+# 13. INVOICE SYSTEM
+
+Verify:
+
+* User invoice download
+* Wholesale invoice download
+* Admin generate invoice
+* Admin print package invoice
+
+Invoice must include:
+
+* Company name
+* Order ID
+* Customer name
+* Phone
+* Email
+* Address
+* Products
+* Quantity
+* Variant/color
+* Discounts
+* Promo code
+* COD total
+* Status
+
+---
+
+# 14. PHONE/EMAIL LOGIN
+
+Verify login with phone or email for:
+
+* User
+* Wholesale
+* Admin
+* Delivery
+
+Also fix delivery partner creation error if still failing.
+
+---
+
+# 15. FINAL SCREENSHOT PROOF REQUIRED
+
+Before saying complete, provide screenshot proof for:
+
+1. User dashboard with carousel + flash sale countdown
+2. Wholesale dashboard with carousel + flash sale countdown
+3. Admin carousel image preview working
+4. Product detail with multiple images + zoom
+5. User checkout success
+6. User invoice page
+7. Admin assigned delivery partner
+8. Delivery dashboard showing assigned order
+9. Delivery status update
+10. User tracking updated
+11. Delivery chat working
+12. Review added after delivery
+
+Do not say “all completed” unless all screenshots and tests pass.

@@ -1,0 +1,367 @@
+Fix and complete the existing VR Camphor Garland Works project. Do not only add global error boundary. First fix all missing business functionality, wrong discount logic, missing flash sale, weak UI, missing delivery assignment, missing global search, missing promo code validation, and missing product image zoom.
+
+Project:
+VR Camphor Garland Works
+
+Payment:
+Only COD / Cash on Delivery. No payment gateway.
+
+MOST IMPORTANT:
+Do not say complete until all below features are working with database, routes, UI, and testing.
+
+1. Discount System Fix
+
+Current discount is not working properly.
+
+Fix discount priority:
+
+* First check if valid promo code is applied.
+* If promo code is valid, apply promo discount.
+* If promo code is invalid, show error and use normal product discount only.
+* If no promo code, use normal product discount.
+* Flash sale discount should apply only when flash sale is active.
+* Show original price, discount price, discount percentage, and final COD total clearly.
+
+Admin must create:
+
+* Promo code
+* Discount type: percentage / fixed amount
+* Minimum order value
+* Expiry date
+* Usage limit
+* Applicable products/categories
+* Active/inactive status
+
+User and wholesale checkout must validate promo code before placing order.
+
+2. Flash Sale Missing
+
+Build complete flash sale system.
+
+Admin:
+
+* Create flash sale
+* Upload carousel/banner images
+* Add title
+* Add discount
+* Select products
+* Start date/time
+* End date/time
+* Active/inactive toggle
+
+Public, User, Wholesale:
+
+* Show flash sale banner
+* Show countdown timer
+* Show flash sale products
+* Auto hide after sale ends
+* Show sale price correctly
+
+Flash sale UI must be beautiful like Meesho reference, not plain text.
+
+3. User Panel UI
+
+User panel should not look like admin dashboard.
+User panel should use shopping UI similar to public panel.
+
+User dashboard must include:
+
+* Welcome carousel uploaded by admin
+* Global search bar
+* Category carousel
+* Flash sale banner with timer
+* Filters
+* Product grid
+* Product cards with image, price, discount, rating
+* Add to cart
+* Wishlist
+* Cart badge
+* Bottom navigation on mobile
+
+User routes:
+
+* /user/dashboard
+* /user/products
+* /user/products/:id
+* /user/cart
+* /user/checkout
+* /user/orders
+* /user/orders/:id
+* /user/orders/:id/tracking
+* /user/orders/:id/invoice
+* /user/profile
+* /user/returns
+
+4. Wholesale Panel UI
+
+Wholesale panel should also use shopping UI, not plain dashboard.
+
+Wholesale dashboard must include:
+
+* Welcome wholesale carousel uploaded by admin
+* Wholesale search bar
+* Wholesale category carousel
+* Flash sale banner with timer
+* Product filters
+* Wholesale product grid
+* Wholesale price display
+* Add to cart
+* Cart badge
+* Purchase history
+* Invoice download
+* Tracking
+
+Wholesale routes:
+
+* /wholesale/dashboard
+* /wholesale/products
+* /wholesale/products/:id
+* /wholesale/cart
+* /wholesale/checkout
+* /wholesale/orders
+* /wholesale/orders/:id
+* /wholesale/orders/:id/tracking
+* /wholesale/orders/:id/invoice
+* /wholesale/profile
+
+Fix wrong redirects:
+
+* Browse Wholesale Catalog → /wholesale/products
+* Purchase History → /wholesale/orders
+* Cart → /wholesale/cart
+* No wholesale button should redirect to admin.
+
+5. Admin Carousel Image Upload
+
+Admin must upload/manage carousel images separately for:
+
+* Public homepage
+* User panel
+* Wholesale panel
+* Flash sale banner
+* Festival banner
+
+Each carousel image must support:
+
+* Title
+* Subtitle
+* Image URL/upload
+* Redirect link
+* Active/inactive
+* Sort order
+
+6. Product Multiple Images + Zoom
+
+Each product must support multiple images:
+
+* Main image
+* Gallery images
+* Variant images
+* Color-wise images
+
+Product detail page must include:
+
+* Image gallery
+* Thumbnail selector
+* Zoom on hover/click
+* Full screen image preview
+* Color/variant image switching
+* Quantity selector
+* Add to cart
+* Promo code section if applicable
+
+7. Global Search
+
+Add global search in:
+
+* Public panel
+* User panel
+* Wholesale panel
+* Admin product/order pages
+
+Search should support:
+
+* Product name
+* Product code/product ID
+* Category
+* Price range
+* Order ID in order pages
+
+Search results must update product grid properly.
+
+8. Checkout Page
+
+User and wholesale must have complete checkout:
+
+* Cart items
+* Quantity update
+* Remove item
+* Address selection
+* Add new address
+* Promo code apply
+* Discount calculation
+* COD total
+* Place order
+* Order success page
+* Save order to database
+* Show order in admin panel
+
+9. Invoice System
+
+Invoice is mandatory.
+
+User:
+
+* Download invoice from order page
+* Invoice page: /user/orders/:id/invoice
+
+Wholesale:
+
+* Download invoice from order page
+* Invoice page: /wholesale/orders/:id/invoice
+
+Admin:
+
+* Generate invoice
+* View invoice
+* Download PDF
+* Print package invoice
+
+Invoice must include:
+
+* VR Camphor Garland Works
+* Order ID
+* Date
+* Customer name
+* Phone
+* Address
+* Products
+* Quantity
+* Price
+* Discount
+* Promo code if used
+* COD total
+* Status
+
+10. Delivery Assignment Fix
+
+Currently assigned order is not coming in delivery panel. Fix it.
+
+When admin assigns delivery partner:
+
+* Save delivery_partner_id in order
+* Order must appear in delivery partner dashboard immediately
+* Delivery partner must see assigned orders
+* Delivery partner can open order details
+* Delivery partner can update status
+
+Delivery routes:
+
+* /delivery/dashboard
+* /delivery/orders
+* /delivery/orders/:id
+* /delivery/history
+
+Delivery panel must show:
+
+* Assigned orders
+* Customer name
+* Phone
+* Address
+* Product list
+* COD amount
+* Invoice print
+* Status update buttons:
+
+  * Packed
+  * Out for Delivery
+  * Delivered
+  * Return Picked
+  * Failed Delivery
+
+11. Tracking System
+
+Tracking must update when delivery partner changes status.
+
+User and wholesale tracking page must show:
+
+* Order confirmed
+* Packed
+* Out for delivery
+* Delivered
+* Return picked
+* Failed delivery
+* Timestamp
+* Delivery partner name
+* Delivery partner phone
+
+12. Admin Panel Hidden
+
+Admin and delivery routes must be hidden from public UI.
+
+Do not show admin/delivery links in public navbar.
+
+Only direct secure login:
+
+* /admin/login
+* /delivery/login
+
+13. UI Quality
+
+Make UI beautiful and production-ready:
+
+* Meesho-like shopping interface
+* Maroon/purple premium theme
+* Image carousel
+* Clean category cards
+* Product cards with image
+* Smooth filters
+* Sale banners
+* Cart badge
+* Responsive mobile-first design
+* Bottom navigation on mobile
+* Loading skeletons
+* Empty states
+* Error boundary screen
+
+14. Global Error Boundary
+
+Add global error boundary only after fixing core functionality.
+It should show:
+
+* “Something went wrong”
+* Retry button
+* Go Home button
+* Error logged in console
+  No blank crash screen.
+
+15. Final Testing
+
+Before final response, test:
+
+* Public search
+* User search
+* Wholesale search
+* User flash sale visible
+* Wholesale flash sale visible
+* Promo code valid discount
+* Promo code invalid fallback
+* Product multiple images
+* Product image zoom
+* User add to cart
+* User checkout COD
+* User invoice download
+* Wholesale add to cart
+* Wholesale checkout COD
+* Wholesale invoice download
+* Admin creates promo code
+* Admin creates flash sale
+* Admin uploads carousel image
+* Admin assigns delivery partner
+* Assigned order appears in delivery panel
+* Delivery status update reflects in tracking
+* Admin and delivery routes hidden from public UI
+* No broken routes
+* No placeholder pages
+
+Final output must include complete production-ready code, database schema, API routes, setup instructions, and seed credentials.

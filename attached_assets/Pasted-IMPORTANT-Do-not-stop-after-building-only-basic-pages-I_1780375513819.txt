@@ -1,0 +1,110 @@
+IMPORTANT: Do not stop after building only basic pages. I want every module fully completed, not just UI placeholders.
+
+Remaining mandatory features to build:
+
+1. Complete Meesho-like mobile UI
+- Bottom navigation
+- Category side menu
+- Product grid
+- Product detail page
+- Cart badge
+- Sale popup
+- Flash banner
+- Order details page
+- Smooth splash screen
+
+2. Full Admin Control
+Admin must be able to:
+- Add/edit/delete products
+- Add multiple images per product
+- Add multiple colors/variants for one product
+- Add stock quantity
+- Add discounts
+- Create flash sales with countdown timer
+- Add festival banners
+- Approve wholesale applications
+- Generate wholesale login credentials
+- Reset user/wholesale passwords
+- Assign delivery partners
+- Generate invoices
+- Print package invoices
+- See real-time revenue dashboard
+
+3. Complete Wholesale Flow
+- Public user applies for membership
+- Auto token generated
+- Token shown to applicant
+- Application appears in admin panel
+- Admin approves/rejects
+- Admin creates login credentials
+- Wholesale user gets dashboard after login
+- Wholesale pricing/products must be separate from normal user products
+
+4. Real COD Order Flow
+- No payment gateway
+- Only Cash on Delivery
+- Order ID auto generated
+- Order stored in admin panel
+- Invoice generated
+- Delivery partner assigned
+- Tracking shown to user
+
+5. Delivery Partner Panel
+- Partner login
+- View assigned orders
+- View customer contact/address
+- Update status: Packed, Out for Delivery, Delivered, Return Picked, Failed Delivery
+- Delivery history
+- Package invoice print view
+
+6. Real-Time Chat
+- User and wholesale users can chat with admin
+- Chat appears bottom-right
+- Admin online/offline status
+- “Admin connected” message when admin is active
+- Store chat history
+- Admin chat dashboard
+
+7. Return System
+- User can request return/exchange
+- Admin can approve/reject return
+- Delivery partner can update return pickup status
+
+8. Live Location
+- Ask location permission
+- Store user delivery location if allowed
+- Delivery partner location/status updates should be visible in tracking
+
+9. Production Quality
+- No dummy-only pages
+- No empty buttons
+- No broken routes
+- No placeholder dashboards
+- Every button should work
+- Every form should save to database
+- Every dashboard should show real data
+- Fully responsive mobile-first UI
+- Secure role-based authentication
+- Password hashing
+- Protected routes
+- Validation and error handling
+
+10. Final Deliverables
+Give complete:
+- Frontend code
+- Backend code
+- Database schema
+- API routes
+- Admin panel
+- User panel
+- Wholesale panel
+- Delivery partner panel
+- Real-time chat
+- COD checkout
+- Invoice generator
+- Tracking system
+- Return system
+- Seed/test credentials
+- Setup instructions
+
+Do not say project is complete until all these modules are actually working.

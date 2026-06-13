@@ -1,0 +1,354 @@
+Build a complete production-ready e-commerce website for:
+
+Website Name: VR Camphor Garland Works
+
+Business Type:
+This website sells marriage ornaments, camphor garlands, wedding garlands, pooja ornaments, traditional decoration items, and marriage-related accessories.
+
+Use the uploaded screenshots only as UI reference for layout, smoothness, navigation, category design, bottom tabs, product cards, banners, sale UI, order details UI, and dashboard flow. Do not copy product names, personal details, addresses, logos, or brand names from the screenshots.
+
+Important:
+Do not remove or change any functionality mentioned below.
+Do not integrate any online payment gateway.
+Only implement COD / Cash on Delivery order booking.
+
+Tech Requirement:
+Build a fully responsive, secure, production-ready web application with frontend, backend, database, authentication, role-based access, admin dashboard, user dashboard, wholesale dashboard, delivery partner dashboard, real-time chat, invoice generation, order tracking, COD booking, and live location support.
+
+Recommended Stack:
+Frontend: React / Next.js
+Backend: Node.js + Express / Next.js API routes
+Database: MongoDB / PostgreSQL / Supabase
+Authentication: JWT / secure session authentication
+Storage: Cloudinary / Firebase Storage for product images
+Realtime: Socket.io / Firebase realtime / Supabase realtime
+Invoice: PDF generator
+Security: password hashing, validation, role-based access, protected routes
+
+Main Panels Required:
+
+1. Normal Showcase Panel
+This is the public landing website for visitors.
+It should show:
+- Animated logo loading splash screen like Meesho-style smooth intro
+- Home page
+- Product showcase
+- Categories
+- Flash sale banners
+- Festival sale banners
+- Carousel banners
+- Search bar
+- Product filters
+- Product sorting
+- Category-wise product listing
+- Product details page
+- Membership application button: “Get Membership With Us”
+- Live location permission/tracking support
+- Start chat agent button
+- Smooth mobile-first Meesho-like UI
+
+2. User Panel
+For normal logged-in customers.
+Features:
+- User registration and login
+- Profile management
+- Profile image upload
+- Add shipping address
+- Edit personal details
+- Browse user-panel products
+- Add to cart
+- COD booking
+- Booking history
+- Recent purchases
+- 1-month old purchases
+- Download invoice
+- Order tracking
+- Return delivery request option
+- Discount display
+- Festival sale UI
+- Countdown timer sale products
+- Real-time chat with admin/team
+- Admin online/offline status
+- Smooth product dashboard like Meesho
+
+3. Wholesale Panel
+Wholesale users cannot register directly.
+Flow:
+- Visitor fills wholesale membership application from normal website
+- Application generates an auto token
+- User sees message: “Please store this token for future reference”
+- Application + token reflect in admin panel
+- Admin approves application
+- Admin generates wholesale login credentials
+- Wholesale user logs in using generated credentials
+
+Wholesale Panel Features:
+- Dashboard showing total purchased products
+- Recent purchases
+- Previous purchase history
+- Add to cart
+- COD order booking
+- Shipping address management
+- Product tracking
+- Invoice download
+- Profile image upload
+- Business details section
+- About business section
+- Change password
+- Real-time chat with admin/team
+- View discounts and wholesale sale offers
+- Countdown sale timers
+- Smooth Meesho-style layout
+
+4. Admin Panel
+The entire website flow should be controlled from admin panel.
+
+Admin Features:
+- Secure admin login
+- Admin dashboard
+- Manage normal users
+- Manage wholesale users
+- Manage delivery partners
+- Manage products separately for:
+  - Normal showcase
+  - User panel
+  - Wholesale panel
+- Create, edit, delete categories
+- Add products category-wise
+- Add multiple product variants:
+  - Different colors
+  - Different images
+  - Different sizes if needed
+  - Different prices
+  - Stock quantity
+- Manage orders
+- View COD orders
+- View user information
+- View wholesale buyer information
+- View shipping address
+- Track revenue in real time
+- Show total revenue
+- Show today revenue
+- Show monthly revenue
+- Show product-wise sales
+- Show user-panel orders
+- Show wholesale-panel orders
+- Generate invoice for individual users
+- Generate printable package invoice
+- Manage return requests
+- Manage delivery status
+- Manage flash sales
+- Add discount percentage
+- Add festival sale banners
+- Set sale start time and end time
+- Countdown timer should automatically show in user/wholesale/normal panels
+- Manage automated chat agent
+- Real-time admin chat with users and wholesale customers
+- Show admin online/offline status
+- Change/reset password for user and wholesale account when requested
+- Approve/reject wholesale membership applications
+- Generate wholesale login credentials
+- View membership application token
+- Assign delivery partner to orders
+
+5. Delivery Partner Panel
+Separate partner login for product delivery.
+
+Delivery Partner Features:
+- Secure login
+- Assigned orders list
+- Order ID
+- Product details
+- Customer contact details
+- Shipping address
+- COD amount
+- Order status update:
+  - Packed
+  - Out for delivery
+  - Delivered
+  - Return picked
+  - Failed delivery
+- Live location tracking support
+- Delivery history
+- Printable package invoice view
+- Simple dashboard
+
+Order Flow:
+1. User/wholesale customer adds products to cart
+2. Customer enters shipping address
+3. Customer books order using COD
+4. Unique order ID is generated
+5. Order appears in admin panel
+6. Admin can assign delivery partner
+7. Delivery partner updates tracking status
+8. Customer can track order
+9. Admin can generate invoice
+10. Customer can download invoice
+11. Admin can print package invoice
+
+Product Requirements:
+Each product should support:
+- Product name
+- Category
+- Description
+- Price
+- Discount price
+- Stock
+- Multiple images
+- Multiple colors/variants
+- Sale availability
+- COD availability
+- User panel visibility
+- Wholesale panel visibility
+- Normal showcase visibility
+- Rating UI
+- Add to cart
+- Wishlist optional
+- Product details page
+
+UI/UX Requirements:
+Use Meesho-like design reference:
+- Clean white background
+- Purple/pink highlight color
+- Smooth mobile app-like interface
+- Top search bar
+- Category grid
+- Bottom navigation on mobile
+- Flash sale banners
+- Festival sale cards
+- Product cards with image, price, discount, rating
+- Cart badge
+- Order details page
+- Category side menu
+- Smooth animations
+- Loading skeletons
+- Responsive for mobile, tablet, desktop
+- No clutter
+- Premium traditional wedding theme suitable for VR Camphor Garland Works
+
+Pages Required:
+Public:
+- Splash screen
+- Home
+- Categories
+- Product listing
+- Product details
+- Wholesale membership application
+- Login
+- Register
+- Contact
+- About
+- Cart
+
+User:
+- User dashboard
+- Profile
+- Cart
+- Checkout COD
+- Booking history
+- Order tracking
+- Invoice download
+- Return request
+- Chat
+
+Wholesale:
+- Wholesale dashboard
+- Business profile
+- Product listing
+- Cart
+- Checkout COD
+- Purchase history
+- Order tracking
+- Invoice download
+- Change password
+- Chat
+
+Admin:
+- Admin dashboard
+- User management
+- Wholesale application management
+- Wholesale account management
+- Product management
+- Category management
+- Order management
+- Delivery partner management
+- Revenue dashboard
+- Invoice generator
+- Sale/discount manager
+- Chat dashboard
+- Password reset manager
+- Return request manager
+
+Delivery Partner:
+- Partner dashboard
+- Assigned orders
+- Order details
+- Update delivery status
+- Delivery history
+
+Database Tables/Collections:
+- users
+- admins
+- wholesale_applications
+- wholesale_users
+- delivery_partners
+- categories
+- products
+- product_variants
+- carts
+- orders
+- order_items
+- invoices
+- returns
+- discounts
+- flash_sales
+- chats
+- chat_messages
+- addresses
+- tracking_updates
+- revenue_logs
+
+Security Requirements:
+- Role-based authentication
+- Admin routes protected
+- User routes protected
+- Wholesale routes protected
+- Delivery routes protected
+- Password hashing
+- JWT/session authentication
+- Input validation
+- File upload validation
+- Prevent unauthorized access
+- Secure API endpoints
+- Environment variables
+- No hardcoded secrets
+- Error handling
+- Loading states
+- Empty states
+
+Chat Requirement:
+Add real-time chat in bottom-right corner for:
+- User panel
+- Wholesale panel
+- Admin panel
+
+Chat flow:
+- User sends message
+- Message appears in admin panel instantly
+- If admin is online, show “Admin connected”
+- Show online green symbol
+- Real-time two-way chat
+- Store chat history
+- Admin can reply from dashboard
+- Smooth WhatsApp-style chat UI
+
+Invoice Requirement:
+- Generate invoice PDF
+- Download invoice
+- Admin printable invoice for package
+- Include order ID, products, quantity, price, discount, COD amount, shipping address, customer details, date, status
+
+Important Final Output:
+Generate complete project structure, frontend code, backend code, database schema, API routes, authentication flow, admin panel, user panel, wholesale panel, delivery partner panel, real-time chat, COD order flow, invoice generator, and responsive Meesho-inspired UI.
+
+The final website should be smooth, secure, beautiful, production-ready, mobile-first, and fully functional.
